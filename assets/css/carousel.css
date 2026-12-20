@@ -1,0 +1,27 @@
+/* Photo carousel: our own take on a "tall photos with the next one peeking" gallery */
+.cx{--cx-w:min(32vw,440px);background:var(--ink);color:var(--moon);padding:clamp(56px,8vw,112px) 0 clamp(52px,6vw,92px);overflow:hidden;position:relative}
+.cx-head{display:flex;align-items:center;gap:clamp(18px,3vw,48px);padding:0 var(--gutter);max-width:var(--wrap);margin:0 auto clamp(28px,4vw,56px)}
+.cx-head h2{font:400 clamp(56px,10vw,148px)/.9 var(--serif,"Bodoni Moda",serif);letter-spacing:-.01em;margin:0;color:var(--moon)}
+.cx-line{flex:1 1 40px;height:1px;background:currentColor;opacity:.55;min-width:24px}
+.cx-head p{margin:0;max-width:300px;font:300 clamp(15px,1.25vw,17px)/1.55 var(--sans,Jost,sans-serif);color:var(--moon)}
+.cx-bar{display:flex;justify-content:flex-end;gap:10px;padding:0 var(--gutter);max-width:var(--wrap);margin:0 auto 16px}
+.cx-bar button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(240,230,200,.55);background:transparent;color:var(--moon);display:grid;place-items:center;cursor:pointer;transition:background .25s,color .25s,opacity .25s}
+.cx-bar button:hover:not([aria-disabled=true]),.cx-bar button:focus-visible{background:var(--moon);color:var(--ink)}
+.cx-bar button[aria-disabled=true]{opacity:.3;cursor:default}
+.cx-bar svg{width:20px;height:12px;fill:none;stroke:currentColor;stroke-width:1.1}
+.cx-track{position:relative;display:flex;gap:clamp(10px,1.4vw,20px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 calc((100% - var(--cx-w)) / 2);-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;cursor:grab}
+.cx-track::-webkit-scrollbar{display:none}
+.cx-track:focus-visible{outline:2px solid var(--moon);outline-offset:4px}
+.cx-track.drag{scroll-snap-type:none;cursor:grabbing}
+.cx-slide{position:relative;flex:0 0 var(--cx-w);aspect-ratio:3/4.3;scroll-snap-align:center;overflow:hidden;display:block;color:#fff;text-decoration:none;background:#0a2a5c;opacity:.62;transition:opacity .4s}
+.cx-slide.is-active{opacity:1}
+.cx-slide img{width:100%;height:100%;object-fit:cover;display:block;-webkit-user-drag:none;user-select:none;transition:transform .8s var(--ease,ease)}
+.cx-slide.is-active:hover img{transform:scale(1.03)}
+.cx-cap{position:absolute;inset:auto 0 0 0;padding:70px 22px 20px;background:linear-gradient(to top,rgba(4,18,44,.82),rgba(4,18,44,0));display:flex;align-items:flex-end;justify-content:space-between;gap:14px;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.cx-slide.is-active .cx-cap{opacity:1;transform:none}
+.cx-cap b{font:400 clamp(20px,1.9vw,27px)/1.15 var(--serif,"Bodoni Moda",serif)}
+.cx-n{font:400 14px/1 var(--sans,Jost,sans-serif);letter-spacing:.08em;display:flex;align-items:center;gap:8px;font-style:normal;white-space:nowrap}
+.cx-n i{display:block;width:26px;height:1px;background:currentColor}
+.cx-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:800px){.cx{--cx-w:72vw}.cx-head{flex-wrap:wrap}.cx-head .cx-line{order:3;flex-basis:100%}.cx-head p{order:4;max-width:none}.cx-bar button{width:42px;height:42px}}
+@media (prefers-reduced-motion:reduce){.cx-slide,.cx-slide img,.cx-cap{transition:none}}

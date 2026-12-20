@@ -1,0 +1,61 @@
+/* Virtual tour: entrance card + full-screen tour */
+.tour-entry{position:relative;min-height:calc(100svh - 0px);display:grid;place-items:center;padding:calc(var(--head) + 24px) var(--gutter) 48px;background:#0a2a5c;overflow:hidden;isolation:isolate}
+.tour-entry>img,.tour-entry>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.tour-entry::after{content:"";position:absolute;inset:0;background:rgba(4,18,44,.28);z-index:-1}
+.tour-card{width:min(400px,82vw);aspect-ratio:1;background:var(--ink);color:var(--moon);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,3vw,34px);text-align:center;padding:24px}
+.tour-card small{font:500 12px/1 var(--sans);letter-spacing:.38em;text-transform:uppercase;opacity:.85}
+.tour-card strong{font:400 clamp(26px,3.2vw,36px)/1.15 var(--serif);letter-spacing:.14em;text-transform:uppercase}
+.tour-card button{background:none;border:0;color:inherit;font:500 14px/1 var(--sans);letter-spacing:.34em;text-transform:uppercase;cursor:pointer;padding:12px 10px;border-bottom:1px solid currentColor}
+.tour-card button:hover,.tour-card button:focus-visible{opacity:.75}
+.tour-note{max-width:640px;margin:0 auto;text-align:center}
+.tour-after{padding:clamp(56px,7vw,96px) var(--gutter)}
+.tour-after ul{list-style:none;margin:28px auto 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;max-width:var(--wrap)}
+.tour-after li a{display:block;padding:14px 4px;border-top:1px solid rgba(6,52,121,.25);text-decoration:none;font:400 20px/1.2 var(--serif)}
+.tour-after li a:hover{text-decoration:underline}
+
+.tour{position:fixed;inset:0;z-index:200;background:#061a3d;color:var(--moon);display:none;grid-template-columns:minmax(0,1fr) clamp(300px,30vw,420px);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"top top" "stage side"}
+.tour.open{display:grid}
+.tour-top{grid-area:top;display:flex;align-items:center;gap:18px;padding:14px clamp(16px,2.4vw,36px);border-bottom:1px solid rgba(240,230,200,.2)}
+.tour-top b{font:400 14px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;flex:1}
+.tour-close{background:none;border:1px solid rgba(240,230,200,.5);color:inherit;border-radius:999px;padding:10px 18px;font:500 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.tour-close:hover,.tour-close:focus-visible{background:var(--moon);color:var(--ink)}
+.tour-stage{grid-area:stage;position:relative;min-height:0;background:#02102a;overflow:hidden}
+.tour-stage img.tour-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:tfade .6s var(--ease)}
+@keyframes tfade{from{opacity:0}to{opacity:1}}
+.tour-pano{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;display:none}
+.tour-stage.is-pano .tour-pano{display:block}.tour-stage.is-pano img.tour-ph{display:none}
+.tour-cap{position:absolute;inset:auto 0 0 0;padding:90px clamp(18px,3vw,40px) 24px;background:linear-gradient(to top,rgba(4,18,44,.85),transparent);display:flex;align-items:flex-end;gap:20px}
+.tour-cap h2{margin:0;font:400 clamp(28px,4vw,52px)/1 var(--serif);flex:1}
+.tour-cap .tour-count{font:400 14px/1 var(--sans);letter-spacing:.08em;display:flex;gap:8px;align-items:center;padding-bottom:6px;white-space:nowrap}
+.tour-count i{width:26px;height:1px;background:currentColor;display:block}
+.tour-arr{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid rgba(240,230,200,.6);background:rgba(4,18,44,.35);color:var(--moon);cursor:pointer;display:grid;place-items:center}
+.tour-arr:hover,.tour-arr:focus-visible{background:var(--moon);color:var(--ink)}
+.tour-arr svg{width:20px;height:12px;fill:none;stroke:currentColor;stroke-width:1.1}
+.tour-arr.l{left:clamp(10px,2vw,28px)}.tour-arr.r{right:clamp(10px,2vw,28px)}
+.tour-360{position:absolute;top:16px;left:16px;display:none;background:rgba(4,18,44,.55);border:1px solid rgba(240,230,200,.6);color:var(--moon);border-radius:999px;padding:8px 14px;font:500 12px/1 var(--sans);letter-spacing:.16em;cursor:pointer}
+.tour-360.show{display:block}
+.tour-side{grid-area:side;display:flex;flex-direction:column;min-height:0;border-left:1px solid rgba(240,230,200,.2);overflow:auto}
+.tour-map{position:relative;margin:16px;flex:none;background:#02102a}
+.tour-map img{display:block;width:100%;height:auto;opacity:.9}
+.tour-pin{position:absolute;left:var(--x);top:var(--y);width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:1.5px solid #fff;background:rgba(6,52,121,.75);color:#fff;font:500 11px/1 var(--sans);display:grid;place-items:center;cursor:pointer;padding:0}
+.tour-pin:hover,.tour-pin:focus-visible{background:#fff;color:var(--ink)}
+.tour-pin[aria-current=true]{background:var(--moon);color:var(--ink);border-color:var(--moon);box-shadow:0 0 0 6px rgba(240,230,200,.28)}
+.tour-pin.edge{border-style:dashed}
+.tour-mapnote{margin:-6px 16px 10px;font:300 13px/1.4 var(--sans);opacity:.75}
+.tour-info{padding:6px 20px 18px}
+.tour-info h3{margin:0 0 8px;font:400 28px/1.1 var(--serif)}
+.tour-info p{margin:0 0 14px;font:300 16px/1.55 var(--sans)}
+.tour-info a{color:var(--moon);font:500 14px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid currentColor;text-decoration:none;padding-bottom:4px}
+.tour-zones{list-style:none;margin:0;padding:0 20px 24px;display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.tour-zones button{width:100%;text-align:left;background:none;border:0;border-top:1px solid rgba(240,230,200,.2);color:inherit;padding:11px 2px;font:300 16px/1.2 var(--sans);cursor:pointer;display:flex;gap:10px}
+.tour-zones button span{opacity:.6;font-size:12px;padding-top:3px}
+.tour-zones button[aria-current=true]{font-weight:500;color:#fff}
+.tour-zones button:hover,.tour-zones button:focus-visible{color:#fff}
+body.tour-lock{overflow:hidden}
+@media (max-width:860px){
+  .tour.open{grid-template-columns:1fr;grid-template-rows:auto minmax(220px,42svh) minmax(0,1fr);grid-template-areas:"top" "stage" "side"}
+  .tour-side{border-left:0;border-top:1px solid rgba(240,230,200,.2)}
+  .tour-map{margin:12px 16px 6px}.tour-arr{width:42px;height:42px}
+  .tour-cap{padding-top:60px}.tour-cap h2{font-size:26px}
+}
+@media (prefers-reduced-motion:reduce){.tour-stage img.tour-ph{animation:none}}
