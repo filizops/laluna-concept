@@ -118,7 +118,7 @@ p{max-width:62ch}
 .subnav a.is-active{background:var(--ink);color:var(--mist)}
 
 /* ---------------- shared building blocks ---------------- */
-.lead-row{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(16px,2vw,32px);align-items:end}
+.lead-row{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(16px,2vw,32px);align-items:start}
 .lead-row h2{grid-column:1/7}
 .lead-row .body{grid-column:8/13}
 .lead-row .body p+p{margin-top:1em}
