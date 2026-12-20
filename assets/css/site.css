@@ -833,3 +833,9 @@ a.pcard:hover .pcard-body b::after{opacity:1;margin-left:4px}
 .cols-text ul{padding-left:20px}
 @media (max-width:860px){.cols-text{columns:1}}
 .band-cta .textlink{margin-right:4px}
+
+/* quieter prices on special offers; no double padding between two light sections */
+.pkg .from{padding:0;background:none;margin-top:18px}
+.pkg .from b{font-family:var(--sans)!important;font-weight:500;font-size:16px}
+.pkg .from span{font-size:14px}
+body:not(.jade) .section[data-theme=light]:not(.paper)+.section[data-theme=light]:not(.paper){padding-top:0}
