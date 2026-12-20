@@ -839,3 +839,11 @@ a.pcard:hover .pcard-body b::after{opacity:1;margin-left:4px}
 .pkg .from b{font-family:var(--sans)!important;font-weight:500;font-size:16px}
 .pkg .from span{font-size:14px}
 body:not(.jade) .section[data-theme=light]:not(.paper)+.section[data-theme=light]:not(.paper){padding-top:0}
+
+/* phone: long treatment names and prices wrap instead of widening the page; roomier sitemap links */
+@media (max-width:600px){.menu li{grid-template-columns:minmax(0,1fr)}.menu .price{white-space:normal;text-align:left}.menu b,.menu p{overflow-wrap:anywhere}}
+@media (max-width:600px){.sitemap a,.sitemap-list a,main ul.links a{display:inline-block;padding:6px 0}}
+
+/* less empty space before the closing "Come barefoot" band */
+.reserve{padding-top:clamp(64px,8vw,104px)}
+main > section:has(+ .reserve){padding-bottom:clamp(40px,5vw,72px)}
