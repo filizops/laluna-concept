@@ -1,0 +1,212 @@
+/* Laluna — site behaviour. No dependencies; works from a server or straight from disk. */
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const lum = c => (c[0] * 299 + c[1] * 587 + c[2] * 114) / 1000;
+
+  /* ---------- header + menu ---------- */
+  const head = $('.site-head'), btn = $('.menu-btn'), panel = $('.menu-panel');
+  function setMenu(open) {
+    panel.classList.toggle('is-open', open);
+    document.body.classList.toggle('menu-open', open);
+    btn.setAttribute('aria-expanded', open);
+    btn.textContent = open ? 'Close' : 'Menu';
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  btn.addEventListener('click', () => setMenu(!panel.classList.contains('is-open')));
+  $$('a', panel).forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && panel.classList.contains('is-open')) { setMenu(false); btn.focus(); } });
+
+  /* ---------- home: crescent -> full moon -> the bay ---------- */
+  const hero = $('.hero');
+  let drawHero = () => {};
+  if (hero) {
+    const img = $('.moon-img', hero), imgEl = $('img', img), shadow = $('.moon-shadow', hero),
+          halo = $('.moon-halo', hero), copy = $('.hero-copy', hero), fin = $('.hero-final', hero);
+    drawHero = () => {
+      const vw = innerWidth, vh = innerHeight;
+      const total = hero.offsetHeight - vh;
+      const p = reduce ? .34 : clamp(-hero.getBoundingClientRect().top / Math.max(total, 1));
+      const a = ease(clamp(p / .3));             // crescent waxes to full
+      const b = ease(clamp((p - .28) / .5));     // full moon opens onto the bay
+      const R0 = Math.min(vw * .2, vh * .27);
+      const R = R0 + (Math.hypot(vw, vh) / 2 + 40 - R0) * b;
+      const cx = vw / 2, cy = vh * (.42 + .08 * b);
+      img.style.clipPath = `circle(${R}px at ${cx}px ${cy}px)`;
+      imgEl.style.transform = `scale(${1.18 - .18 * b})`;
+      img.style.setProperty('--veil', b);
+      img.style.setProperty('--dim', reduce ? 0 : clamp((p - .74) / .16));
+      const sx = cx - R0 * (.42 + 2.2 * a), sy = cy - R0 * (.32 + 1.6 * a);
+      shadow.style.clipPath = `circle(${R0 * 1.02}px at ${sx}px ${sy}px)`;
+      shadow.style.opacity = a > .98 ? 0 : 1;
+      const H = R0 * 3.2;
+      Object.assign(halo.style, { width: H + 'px', height: H + 'px', left: cx - H / 2 + 'px', top: cy - H / 2 + 'px', opacity: (.45 + .55 * a) * (1 - b) });
+      copy.style.opacity = 1 - clamp(p / .2);
+      copy.style.transform = `translateY(${-30 * clamp(p / .2)}px)`;
+      const f = reduce ? 0 : clamp((p - .78) / .14);
+      fin.style.opacity = f;
+      fin.style.transform = `translateY(${20 * (1 - f)}px)`;
+    };
+  }
+
+  /* ---------- home: a day on Caribbean time ---------- */
+  const day = $('.day');
+  let drawDay = () => {}, sizeDay = () => {};
+  if (day) {
+    const track = $('.track', day), moments = $$('.moment', day), dots = $$('.daynav ol button', day);
+    const stops = [hex('#EEF1F6'), ...moments.map(m => hex(m.dataset.bg))];
+    const RATIO = .55;                         // vertical scroll per pixel of sideways travel
+    let pinned = false;
+    const paint = (c) => {
+      const dark = lum(c) < 120;
+      day.style.setProperty('--bg', `rgb(${c})`);
+      day.style.setProperty('--fg', dark ? '#F0E6C8' : '#063479');
+      day.dataset.theme = dark ? 'dark' : 'light';
+    };
+    const mark = i => dots.forEach((d, k) => d.classList.toggle('is-on', k === i));
+    sizeDay = () => {
+      pinned = !reduce && innerWidth > 900 && innerHeight > 560;
+      day.classList.toggle('native', !pinned);
+      day.style.height = pinned ? (track.scrollWidth - innerWidth) * RATIO + innerHeight + 'px' : '';
+      if (!pinned) track.style.transform = '';
+    };
+    const progress = () => clamp(-day.getBoundingClientRect().top / Math.max(day.offsetHeight - innerHeight, 1));
+    drawDay = () => {
+      if (!pinned) return;
+      const p = progress(), dist = track.scrollWidth - innerWidth;
+      track.style.transform = `translate3d(${-dist * p}px,0,0)`;
+      // which panel is centred?
+      const x = dist * p + innerWidth * .5;
+      let idx = -1;
+      moments.forEach((m, i) => { if (m.offsetLeft < x) idx = i; });
+      // hold each colour, change quickly between panels
+      const f = clamp(p * (stops.length - 1) * 1.08, 0, stops.length - 1);
+      const i = Math.min(Math.floor(f), stops.length - 2), t = clamp((f - i - .4) / .2), s = t * t * (3 - 2 * t);
+      paint(stops[i].map((v, k) => Math.round(v + (stops[i + 1][k] - v) * s)));
+      mark(idx);
+    };
+    // timeline: jump straight to a moment
+    dots.forEach((d, i) => d.addEventListener('click', () => {
+      const m = moments[i];
+      if (pinned) {
+        const dist = track.scrollWidth - innerWidth;
+        const p = clamp((m.offsetLeft - innerWidth * .18) / dist);
+        scrollTo({ top: day.offsetTop + p * (day.offsetHeight - innerHeight), behavior: reduce ? 'auto' : 'smooth' });
+      } else {
+        track.scrollTo({ left: m.offsetLeft - track.offsetLeft - 20, behavior: reduce ? 'auto' : 'smooth' });
+      }
+    }));
+    // skip the whole section
+    $('.skipday', day).addEventListener('click', () => {
+      const next = day.nextElementSibling;
+      scrollTo({ top: next.offsetTop - 10, behavior: reduce ? 'auto' : 'smooth' });
+    });
+    // native mode: colour follows the card in view
+    const io = new IntersectionObserver(es => {
+      if (pinned) return;
+      es.forEach(e => { if (e.isIntersecting) { const i = moments.indexOf(e.target); paint(hex(e.target.dataset.bg)); mark(i); } });
+    }, { root: track, threshold: .6 });
+    moments.forEach(m => io.observe(m));
+  }
+
+  /* ---------- home: explore list peek image ---------- */
+  const explore = $('.explore');
+  if (explore && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    const peek = document.createElement('img'); peek.className = 'peek'; peek.alt = ''; document.body.append(peek);
+    $$('a', explore).forEach(a => {
+      a.addEventListener('mouseenter', () => { peek.src = $('img', a).src; peek.classList.add('on'); });
+      a.addEventListener('mouseleave', () => peek.classList.remove('on'));
+    });
+    explore.addEventListener('mousemove', e => { peek.style.left = e.clientX + 'px'; peek.style.top = e.clientY + 'px'; });
+  }
+
+  /* ---------- parallax band ---------- */
+  const isle = $('.isle'), isleImg = isle && $('img', isle);
+  const drawIsle = () => {
+    if (!isle || reduce) return;
+    const r = isle.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    isleImg.style.transform = `translate3d(0,${(r.top + r.height / 2 - innerHeight / 2) / innerHeight * -60}px,0)`;
+  };
+
+  /* ---------- header colour, sub-nav, moon-phase indicator ---------- */
+  const phase = $('#phaseShadow');
+  const subLinks = $$('.subnav a');
+  const subTargets = subLinks.map(a => $(a.getAttribute('href'))).filter(Boolean);
+  const drawChrome = () => {
+    // see-through over the opening blue or photo, then solid Laluna blue for the rest of the page
+    head.dataset.on = 'dark';
+    const past = hero ? hero.getBoundingClientRect().bottom < 90 : scrollY > 40;
+    head.classList.toggle('is-solid', past);
+    if (phase) phase.setAttribute('cx', 15 - 28 * clamp(scrollY / (document.documentElement.scrollHeight - innerHeight)));
+    if (subTargets.length) {
+      let on = 0;
+      subTargets.forEach((t, i) => { if (t.getBoundingClientRect().top < innerHeight * .4) on = i; });
+      subLinks.forEach((a, i) => a.classList.toggle('is-active', i === on));
+    }
+  };
+
+  let ticking = false;
+  const frame = () => { drawHero(); drawDay(); drawIsle(); drawChrome(); ticking = false; };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+  addEventListener('resize', () => { sizeDay(); frame(); });
+  addEventListener('load', () => { sizeDay(); frame(); });
+  sizeDay(); frame();
+
+  /* ---------- room photo switcher ---------- */
+  $$('.room').forEach(room => {
+    const main = $('.room-main', room);
+    $$('.room-thumbs button', room).forEach((b, i, all) => b.addEventListener('click', () => {
+      const t = $('img', b);
+      main.style.opacity = 0;
+      setTimeout(() => { main.src = t.src; main.alt = t.alt; main.style.opacity = 1; }, 180);
+      all.forEach(x => x.setAttribute('aria-pressed', x === b));
+    }));
+  });
+
+  /* ---------- horizontal galleries ---------- */
+  $$('.strip').forEach(s => {
+    const t = $('.strip-track', s);
+    $$('[data-dir]', s).forEach(b => b.addEventListener('click', () =>
+      t.scrollBy({ left: +b.dataset.dir * t.clientWidth * .8, behavior: reduce ? 'auto' : 'smooth' })));
+  });
+
+  /* ---------- booking -> the hotel's own booking engine ---------- */
+  const iso = d => d.toISOString().slice(0, 10);
+  $$('.booking').forEach(form => {
+    const [arr, dep] = $$('input[type=date]', form);
+    const msg = form.nextElementSibling;
+    const today = new Date(); arr.min = iso(today);
+    const t1 = new Date(); t1.setDate(t1.getDate() + 1); dep.min = iso(t1);
+    arr.addEventListener('change', () => {
+      const d = new Date(arr.value); d.setDate(d.getDate() + 1); dep.min = iso(d);
+      if (!dep.value || dep.value <= arr.value) dep.value = iso(d);
+    });
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!arr.value || !dep.value) { msg.textContent = 'Choose your arrival and departure dates.'; (arr.value ? dep : arr).focus(); return; }
+      if (dep.value <= arr.value) { msg.textContent = 'Departure must be after arrival.'; dep.focus(); return; }
+      msg.textContent = 'Opening the Laluna booking page in a new tab…';
+      const q = new URLSearchParams({ Hotel: 12431, Chain: 5154, config: 'Laluna_SBE', theme: 'Laluna_SBE', adult: form.adult.value, child: 0, src: 'laluna', arrive: arr.value, depart: dep.value });
+      window.open('https://be.synxis.com/?' + q, '_blank', 'noopener');
+    });
+  });
+
+  /* ---------- enquiry forms -> pre-filled email ---------- */
+  $$('form.form[data-to]').forEach(form => {
+    const status = $('.status', form);
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      const f = Object.fromEntries(new FormData(form));
+      const subject = (form.dataset.subject || 'Enquiry') + (f.name ? ' from ' + f.name : '');
+      const body = Object.entries(f).filter(([k]) => k !== 'message').map(([k, v]) => `${k[0].toUpperCase() + k.slice(1)}: ${v}`).join('\n') + '\n\n' + (f.message || '');
+      location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      status.textContent = 'Your email app should open with the message ready to send. If it does not, write to ' + form.dataset.to + '.';
+    });
+  });
+})();
