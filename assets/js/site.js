@@ -255,7 +255,7 @@
 /* ---------- resort map: 3D tilt, pins and place cards ---------- */
 (() => {
   const map = document.querySelector('.rmap');
-  if (!map || document.getElementById('tour')) return;
+  if (!map) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const places = JSON.parse(document.getElementById('places').textContent);
   const order = Object.keys(places);
