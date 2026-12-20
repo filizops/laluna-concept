@@ -68,9 +68,13 @@
       day.dataset.theme = dark ? 'dark' : 'light';
     };
     const mark = i => dots.forEach((d, k) => d.classList.toggle('is-on', k === i));
+    const head = $('.day-head', day), stick = $('.day-stick', day);
     sizeDay = () => {
       pinned = !reduce && innerWidth > 900 && innerHeight > 560;
       day.classList.toggle('native', !pinned);
+      // swipe mode: the title sits above the photos, so the first thing you swipe is a photo
+      if (pinned && head.parentNode !== track) track.prepend(head);
+      if (!pinned && head.parentNode !== stick) stick.prepend(head);
       day.style.height = pinned ? (track.scrollWidth - innerWidth) * RATIO + innerHeight + 'px' : '';
       if (!pinned) track.style.transform = '';
     };
@@ -106,11 +110,47 @@
       scrollTo({ top: next.offsetTop - 10, behavior: reduce ? 'auto' : 'smooth' });
     });
     // native mode: colour follows the card in view
+    const ol = $('.daynav ol', day);
     const io = new IntersectionObserver(es => {
       if (pinned) return;
-      es.forEach(e => { if (e.isIntersecting) { const i = moments.indexOf(e.target); paint(hex(e.target.dataset.bg)); mark(i); } });
+      es.forEach(e => {
+        if (!e.isIntersecting) return;
+        const i = moments.indexOf(e.target); paint(hex(e.target.dataset.bg)); mark(i);
+        const d = dots[i]; ol.scrollTo({ left: d.offsetLeft - ol.clientWidth / 2 + d.offsetWidth / 2, behavior: 'smooth' });
+      });
     }, { root: track, threshold: .6 });
     moments.forEach(m => io.observe(m));
+
+    // native mode: progress bar, arrows, and a first nudge so it is obvious the photos scroll
+    const bar = $('.swipe-bar i', day), hint = $('.swipe-hint', day);
+    track.addEventListener('scroll', () => {
+      const max = track.scrollWidth - track.clientWidth;
+      bar.style.width = Math.max(8, track.scrollLeft / Math.max(max, 1) * 100) + '%';
+      if (track.scrollLeft > 30) hint.classList.add('gone');
+    }, { passive: true });
+    const current = () => {
+      let k = 0;
+      moments.forEach((m, i) => { if (m.offsetLeft - track.offsetLeft - track.scrollLeft < track.clientWidth * .4) k = i; });
+      return k;
+    };
+    $$('[data-step]', day).forEach(b => b.addEventListener('click', () => {
+      const k = clamp(current() + +b.dataset.step, 0, moments.length - 1);
+      const atStart = track.scrollLeft < 10 && +b.dataset.step > 0;
+      const m = moments[atStart ? 1 : k];
+      track.scrollTo({ left: m.offsetLeft - track.offsetLeft - 20, behavior: reduce ? 'auto' : 'smooth' });
+    }));
+    if (!reduce) {
+      const nudge = new IntersectionObserver(es => {
+        if (pinned || !es[0].isIntersecting) return;
+        nudge.disconnect();
+        setTimeout(() => {
+          if (track.scrollLeft > 0) return;
+          track.scrollTo({ left: 90, behavior: 'smooth' });
+          setTimeout(() => track.scrollTo({ left: 0, behavior: 'smooth' }), 650);
+        }, 500);
+      }, { threshold: .5 });
+      nudge.observe(track);
+    }
   }
 
   /* ---------- home: explore list peek image ---------- */

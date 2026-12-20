@@ -51,14 +51,12 @@ p{max-width:62ch}
 .site-head{position:fixed;inset:0 0 auto 0;z-index:50;height:var(--head);display:flex;align-items:center;gap:24px;padding:0 var(--gutter) 0 calc(var(--gutter) + 80px);color:var(--moon);transition:background-color .35s var(--ease),color .35s var(--ease),box-shadow .35s}
 .site-head[data-on="light"]{color:var(--ink)}
 .site-head.is-solid{background:var(--ink);box-shadow:0 1px 0 rgba(240,230,200,.12)}
-.tag{position:absolute;left:var(--gutter);top:0;width:56px;height:87px;display:block;transition:width .4s var(--ease),height .4s var(--ease),box-shadow .4s;box-shadow:0 8px 24px rgba(4,38,88,.16)}
+.tag{position:absolute;left:var(--gutter);top:12px;width:52px;height:81px;display:block;transition:width .4s var(--ease),height .4s var(--ease),top .4s var(--ease);--logo-bg:transparent;--logo-fg:#F0E6C8}
 .tag svg{width:100%;height:100%;display:block}
-.site-head[data-on="dark"] .tag,.menu-open .tag{--logo-bg:transparent;--logo-fg:#F0E6C8;box-shadow:none}
 /* over an inner-page photo: same open logo as the home, with a soft shadow so it reads on bright images */
-.inner .site-head:not(.is-solid) .tag svg{filter:drop-shadow(0 1px 8px rgba(4,38,88,.55))}
+.site-head:not(.is-solid) .tag svg{filter:drop-shadow(0 1px 8px rgba(4,38,88,.55))}
 .inner .site-head:not(.is-solid){background:linear-gradient(180deg,rgba(4,38,88,.45),rgba(4,38,88,0))}
-.menu-open .site-head .tag{--logo-bg:transparent;--logo-fg:#F0E6C8;box-shadow:none}
-.site-head.is-solid .tag{width:40px;height:62px;box-shadow:none}
+.site-head.is-solid .tag{top:7px;width:40px;height:62px}
 .site-head>nav{flex:1;display:flex;justify-content:center}
 .primary{display:flex;gap:clamp(14px,1.8vw,30px);list-style:none}
 .primary a,.head-link{text-decoration:none;font-size:15px;position:relative;padding:6px 0;white-space:nowrap}
@@ -85,8 +83,8 @@ p{max-width:62ch}
 }
 @media (max-width:520px){
   :root{--head:66px}
-  .tag{width:44px;height:68px}
-  .site-head.is-solid .tag{width:36px;height:56px}
+  .tag{top:8px;width:42px;height:65px}
+  .site-head.is-solid .tag{top:6px;width:35px;height:54px}
   .site-head{padding-left:calc(var(--gutter) + 58px)}
   .book{padding:11px 15px;font-size:14px}
 }
@@ -383,15 +381,33 @@ p{max-width:62ch}
 .daynav .skipday svg{width:14px;height:14px}
 /* native swipe mode: phones, tablets, reduced motion */
 .day.native{height:auto!important}
-.day.native .day-stick{position:relative;height:auto;padding:80px 0 60px}
-.day.native .track{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;transform:none!important;align-items:flex-start;gap:28px;scroll-padding:0 var(--gutter)}
+.day.native .day-stick{position:relative;height:auto;padding:76px 0 64px}
+.day.native .day-head{flex:none;padding:0 var(--gutter);margin-bottom:30px}
+.day.native .day-head h2{font-size:clamp(32px,8vw,44px)}
+.day.native .day-head p{margin-top:14px}
+.day.native .track{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;transform:none!important;align-items:flex-start;gap:16px;scroll-padding:0 var(--gutter);overscroll-behavior-x:contain}
 .day.native .track::-webkit-scrollbar{display:none}
-.day.native .day-head,.day.native .moment,.day.native .day-end{scroll-snap-align:start}
-.day.native .moment{display:block;flex:0 0 min(82vw,420px)}
-.day.native .moment img{height:auto;width:100%;aspect-ratio:4/5;margin-bottom:22px}
-.day.native .day-head{flex:0 0 min(82vw,420px)}
-.day.native .daynav{padding-top:30px}
+.day.native .moment,.day.native .day-end{scroll-snap-align:start}
+.day.native .moment{display:block;flex:0 0 min(78vw,380px)}
+.day.native .moment img{height:auto;width:100%;aspect-ratio:4/5;margin-bottom:20px}
+.day.native .moment h3{font-size:clamp(26px,6.6vw,34px)}
+.day.native .day-end{flex:0 0 min(66vw,300px);align-self:center;font-size:26px;padding-right:var(--gutter)}
+.day.native .daynav{padding-top:18px;flex-wrap:nowrap}
+.day.native .daynav ol{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * var(--gutter));padding:0 var(--gutter)}
+.day.native .daynav ol::-webkit-scrollbar{display:none}
+.day.native .daynav ol button{white-space:nowrap}
 .day.native .daynav .skipday{display:none}
+.swipe{display:none}
+.day.native .swipe{display:flex;align-items:center;gap:12px;padding:0 var(--gutter) 18px}
+.swipe-hint{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;transition:opacity .4s}
+.swipe-hint svg{width:16px;height:16px;animation:nudge 1.6s var(--ease) infinite}
+.swipe-hint.gone{opacity:0;width:0;overflow:hidden;margin-right:-12px}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+.swipe-bar{flex:1;height:2px;position:relative}
+.swipe-bar::before{content:"";position:absolute;inset:0;background:currentColor;opacity:.2}
+.swipe-bar i{position:absolute;left:0;top:0;bottom:0;width:8%;background:currentColor;transition:width .15s linear}
+.day .swipe .round{width:42px;height:42px;flex:none}
+.day .swipe .round:hover{background:var(--fg);color:var(--bg)}
 
 /* explore index */
 .explore{list-style:none;border-top:1px solid rgba(6,52,121,.16);margin-top:clamp(40px,5vw,64px)}

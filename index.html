@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/site.css?v=1fdd18e6">
 <link rel="preload" as="image" href="assets/img/grenada-honeymoon-veranda.jpg">
 </head>
 <body class="">
@@ -132,6 +132,12 @@
 <!-- A DAY ON CARIBBEAN TIME -->
 <section class="day" data-theme="light" aria-labelledby="day-title">
   <div class="day-stick">
+    <div class="swipe">
+      <span class="swipe-hint">Swipe <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+      <div class="swipe-bar" aria-hidden="true"><i></i></div>
+      <button class="round" type="button" data-step="-1" aria-label="Previous moment"><svg aria-hidden="true"><use href="#arrow-left"/></svg></button>
+      <button class="round" type="button" data-step="1" aria-label="Next moment"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
     <div class="track">
       <div class="day-head">
         <h2 id="day-title">A day on Caribbean time</h2>
@@ -210,6 +216,7 @@
 
       <p class="day-end">Tomorrow, you may do it all again. Or nothing at all.</p>
     </div>
+
 
     <div class="daynav">
       <ol aria-label="Jump to a time of day">
@@ -362,6 +369,6 @@
   <circle cx="15" cy="15" r="13.5" fill="none" stroke="#063479" stroke-opacity=".35"/>
 </svg>
 
-<script src="assets/js/site.js"></script>
+<script src="assets/js/site.js?v=1fdd18e6"></script>
 </body>
 </html>
