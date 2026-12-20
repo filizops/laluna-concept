@@ -1,0 +1,9 @@
+/* Hotel map + virtual tour: the photo stays still, pins open the tour */
+.rmap-stage{perspective:none;padding:20px var(--gutter) 40px;max-width:1500px;overflow:visible}
+.rmap-plane{transform:none!important;animation:none!important;transition:none;box-shadow:0 40px 70px -40px rgba(0,0,0,.55)}
+.rmap-plane img{image-rendering:auto}
+.pin span{transform:translateX(-50%)!important;transition:background .2s,color .2s}
+.pin:hover span,.pin:focus-visible span,.pin[aria-expanded="true"] span{transform:translateX(-50%)!important}
+.rmap-head .tour-open{grid-column:8/13;justify-self:start;background:none;border:0;border-bottom:1px solid currentColor;color:var(--moon);font:500 14px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;padding:12px 4px;cursor:pointer}
+.rmap-head .tour-open:hover,.rmap-head .tour-open:focus-visible{opacity:.75}
+@media (max-width:860px){.rmap-head .tour-open{grid-column:1/-1}.rmap-stage{padding-inline:12px}.pin span{display:none}.pin::before{transform:scale(1.5)}}

@@ -56,6 +56,7 @@
   function open(from){opener=from||document.activeElement;root.classList.add('open');root.removeAttribute('aria-hidden');document.body.classList.add('tour-lock');zone(zi);root.querySelector('.tour-close').focus()}
   function close(){pano.stop();root.classList.remove('open');root.setAttribute('aria-hidden','true');document.body.classList.remove('tour-lock');if(opener)opener.focus();if(location.hash==='#tour')history.replaceState(null,'',location.pathname)}
   document.querySelectorAll('[data-tour-open]').forEach(function(b){b.addEventListener('click',function(){open(b)})});
+  document.querySelectorAll('[data-place]').forEach(function(b){b.addEventListener('click',function(){var i=Z.findIndex(function(z){return z.id===b.dataset.place});if(i>-1){zi=i;open(b)}})});
   root.querySelector('.tour-close').addEventListener('click',close);
   root.querySelector('.tour-arr.l').addEventListener('click',function(){step(-1)});
   root.querySelector('.tour-arr.r').addEventListener('click',function(){step(1)});
