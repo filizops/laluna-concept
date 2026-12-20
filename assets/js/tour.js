@@ -23,6 +23,7 @@
     var a=info.querySelector('a');a.href=z.href;a.textContent=z.cta||'Visit this page';
     root.querySelectorAll('[data-i]').forEach(function(e){if(+e.dataset.i===zi)e.setAttribute('aria-current','true');else e.removeAttribute('aria-current')});
     b360.classList.toggle('show',!!z.pano);
+    var cl=root.querySelector('.tour-cap a');if(cl){cl.href=z.href;cl.textContent=z.cta||'Visit this page'}
   }
   function zone(i){zi=(i+Z.length)%Z.length;pi=0;pano.stop();show();preload()}
   function step(d){var n=Z[zi].photos.length;if(pano.on)return;pi+=d;if(pi<0){zone(zi-1);pi=Z[zi].photos.length-1;show();return}if(pi>=n){zone(zi+1);return}show();preload()}
@@ -53,7 +54,9 @@
   bind();
   b360.addEventListener('click',function(){var z=Z[zi];if(pano.on){pano.stop();show();return}if(z.pano&&pano.start(z.pano)){title.textContent=z.title+' · 360°'}});
   /* open / close */
-  function open(from){opener=from||document.activeElement;root.classList.add('open');root.removeAttribute('aria-hidden');document.body.classList.add('tour-lock');zone(zi);root.querySelector('.tour-close').focus()}
+  function setMap(on){root.classList.toggle('map-open',on);mapbtn.setAttribute('aria-expanded',on)}
+  var mapbtn=root.querySelector('.tour-mapbtn');mapbtn.addEventListener('click',function(){setMap(!root.classList.contains('map-open'))});
+  function open(from){opener=from||document.activeElement;root.classList.add('open');setMap(innerWidth>860);root.removeAttribute('aria-hidden');document.body.classList.add('tour-lock');zone(zi);root.querySelector('.tour-close').focus()}
   function close(){pano.stop();root.classList.remove('open');root.setAttribute('aria-hidden','true');document.body.classList.remove('tour-lock');if(opener)opener.focus();if(location.hash==='#tour')history.replaceState(null,'',location.pathname)}
   document.querySelectorAll('[data-tour-open]').forEach(function(b){b.addEventListener('click',function(){open(b)})});
   document.querySelectorAll('[data-place]').forEach(function(b){b.addEventListener('click',function(){var i=Z.findIndex(function(z){return z.id===b.dataset.place});if(i>-1){zi=i;open(b)}})});
