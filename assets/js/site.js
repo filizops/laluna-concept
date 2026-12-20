@@ -232,8 +232,8 @@
       if (!arr.value || !dep.value) { msg.textContent = T.chooseDates; (arr.value ? dep : arr).focus(); return; }
       if (dep.value <= arr.value) { msg.textContent = T.depAfter; dep.focus(); return; }
       msg.textContent = T.opening;
-      const q = new URLSearchParams({ Hotel: 12431, Chain: 5154, config: 'Laluna_SBE', theme: 'Laluna_SBE', adult: form.adult.value, child: 0, src: 'laluna', arrive: arr.value, depart: dep.value });
-      window.open('https://be.synxis.com/?' + q, '_blank', 'noopener');
+      const q = new URLSearchParams({ arrive: arr.value, depart: dep.value, adult: form.adult.value });
+      location.href = 'booking.html?' + q;
     });
   });
 
@@ -344,5 +344,81 @@
   track.addEventListener('keydown', e => {
     if (e.key === 'ArrowRight') { e.preventDefault(); go(cur() + 1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur() - 1); }
+  });
+})();
+
+/* ---------- booking page ---------- */
+(() => {
+  const form = document.getElementById('bk-form');
+  if (!form) return;
+  const T = window.LALUNA_T, B = T.bk;
+  const $ = s => document.querySelector(s);
+  const iso = d => d.toISOString().slice(0, 10);
+  const fmt = n => 'US$' + Math.round(n).toLocaleString(T.locale);
+  const q = new URLSearchParams(location.search);
+  const arr = form.arrive, dep = form.depart;
+  const today = new Date(); arr.min = iso(today);
+  const bump = () => { const d = new Date(arr.value || today); d.setDate(d.getDate() + 1); dep.min = iso(d); if (!dep.value || dep.value <= arr.value) dep.value = arr.value ? iso(d) : ''; };
+  if (q.get('arrive')) arr.value = q.get('arrive');
+  if (q.get('depart')) dep.value = q.get('depart');
+  if (q.get('adult')) form.adult.value = q.get('adult');
+  if (q.get('room')) form.room.value = q.get('room');
+  bump(); if (q.get('depart')) dep.value = q.get('depart');
+  const nightsBetween = () => arr.value && dep.value ? Math.round((new Date(dep.value) - new Date(arr.value)) / 864e5) : 0;
+  const state = () => {
+    const opt = form.room.selectedOptions[0], mealOpt = form.meal.selectedOptions[0];
+    const adults = +form.adult.value, kids = +form.child.value;
+    return { nights: nightsBetween(), roomName: opt && opt.value ? opt.textContent : '', rate: +(opt && opt.dataset.rate || 0), max: +(opt && opt.dataset.max || 0), kind: opt && opt.dataset.kind, adults, kids, guests: adults + kids,
+      meal: +mealOpt.dataset.price, mealName: mealOpt.textContent };
+  };
+  const row = (k, v, cls) => `<div${cls ? ` class="${cls}"` : ''}><dt>${k}</dt><dd>${v}</dd></div>`;
+  const render = () => {
+    const s = state(), warn = [];
+    if (s.max && s.guests > s.max) warn.push(B.tooMany(s.max));
+    if (s.kind === 'cottage' && s.kids) warn.push(B.kids);
+    $('#bk-warn').textContent = warn.join(' ');
+    let h = row(B.sRoom, s.roomName || B.undecided);
+    h += row(B.sDates, s.nights ? `${arr.value} → ${dep.value}` : B.pickDates);
+    if (s.nights) h += row('', B.sNights(s.nights));
+    h += row(B.sGuests, B.guests(s.adults, s.kids));
+    if (s.nights && s.rate) {
+      const acc = s.rate * s.nights, meals = s.meal * s.guests * s.nights, tax = acc * .2 + meals * .25;
+      h += row(B.sAcc, fmt(acc));
+      if (meals) h += row(B.sMeals, fmt(meals));
+      h += row(B.sTax, fmt(tax));
+      h += row(B.sTotal, fmt(acc + meals + tax), 'bk-total');
+    } else if (!s.rate) h += row('', B.pickRoom);
+    $('#bk-sum').innerHTML = h;
+    const e = new URLSearchParams({ Hotel: 12431, Chain: 5154, config: 'Laluna_SBE', theme: 'Laluna_SBE', src: 'laluna', adult: s.adults, child: s.kids });
+    if (arr.value) e.set('arrive', arr.value); if (dep.value) e.set('depart', dep.value);
+    $('#bk-engine').href = 'https://be.synxis.com/?' + e;
+  };
+  arr.addEventListener('change', () => { bump(); render(); });
+  form.addEventListener('input', render); form.addEventListener('change', render);
+  render();
+  form.addEventListener('submit', ev => {
+    ev.preventDefault();
+    const s = state();
+    if (!arr.value || !dep.value) { $('#bk-warn').textContent = T.chooseDates; arr.focus(); return; }
+    if (dep.value <= arr.value) { $('#bk-warn').textContent = T.depAfter; dep.focus(); return; }
+    if (!form.reportValidity()) return;
+    const f = Object.fromEntries(new FormData(form)), L = B.labels;
+    const lines = [B.hello, B.please, '',
+      `${L.room}: ${s.roomName || B.undecided}`, `${L.arrive}: ${f.arrive}`, `${L.depart}: ${f.depart}`, `${L.guests}: ${B.guests(s.adults, s.kids)}`, `${L.meal}: ${s.mealName}`];
+    if (f.occasion && f.occasion !== form.occasion.options[0].value) lines.push(`${L.occasion}: ${f.occasion}`);
+    lines.push('', `${L.name}: ${f.name}`, `${L.email}: ${f.email}`);
+    if (f.phone) lines.push(`${L.phone}: ${f.phone}`);
+    if (f.message) lines.push('', f.message);
+    const text = lines.join('\n');
+    $('#bk-text').textContent = text;
+    const done = $('#bk-done'); done.hidden = false; done.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(B.subject + T.from + f.name)}&body=${encodeURIComponent(text)}`;
+  });
+  const copy = $('#bk-copy'), label = copy.textContent;
+  copy.addEventListener('click', () => {
+    const t = $('#bk-text').textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { copy.textContent = '✓'; setTimeout(() => { copy.textContent = label; }, 1800); }).catch(() => {
+      const r = document.createRange(); r.selectNodeContents($('#bk-text')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    });
   });
 })();
