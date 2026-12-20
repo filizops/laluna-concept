@@ -682,3 +682,14 @@ html:lang(es){--serif:"Didot","Bodoni Moda","Bodoni 72",Georgia,serif}
 .hub-card h3{font-size:var(--fs-h3);line-height:1.12;margin-top:20px}
 .hub-card p{margin-top:10px;flex:1;font-size:16px}
 .hub-card .links{margin-top:18px}
+
+/* Compare page: reached through a quiet link, not through the navigation */
+.compare-link-wrap{text-align:center;padding:clamp(8px,2vw,24px) 0 clamp(40px,5vw,72px)}
+.compare-link{font-size:15px;opacity:.75;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(6,52,121,.35);transition:opacity .25s}
+.compare-link:hover{opacity:1}
+.room-nav-mid{display:grid;gap:10px;justify-items:center}
+.room-nav .room-nav-compare{font:400 13px/1 var(--sans);opacity:.7;text-decoration:underline;text-underline-offset:3px}
+.room-nav .room-nav-compare:hover{opacity:1}
+@media (max-width:700px){.room-nav .room-nav-mid{grid-column:1/-1;grid-row:2;justify-self:center}.room-nav .room-nav-mid .room-nav-all{grid-column:auto;grid-row:auto}}
+.compare-page .compare-sec{padding-top:clamp(48px,6vw,88px)}
+.compare-page .compare-sec>.wrap{border-top:0;padding-top:0}
