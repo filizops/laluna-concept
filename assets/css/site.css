@@ -54,8 +54,9 @@ p{max-width:62ch}
 .tag{position:absolute;left:var(--gutter);top:0;width:56px;height:87px;display:block;transition:width .4s var(--ease),height .4s var(--ease),box-shadow .4s;box-shadow:0 8px 24px rgba(4,38,88,.16)}
 .tag svg{width:100%;height:100%;display:block}
 .site-head[data-on="dark"] .tag,.menu-open .tag{--logo-bg:transparent;--logo-fg:#F0E6C8;box-shadow:none}
-/* over an inner-page photo the logo hangs as its blue tag */
-.inner .site-head:not(.is-solid) .tag{--logo-bg:#063479;--logo-fg:#fff;box-shadow:0 8px 24px rgba(4,38,88,.22)}
+/* over an inner-page photo: same open logo as the home, with a soft shadow so it reads on bright images */
+.inner .site-head:not(.is-solid) .tag svg{filter:drop-shadow(0 1px 8px rgba(4,38,88,.55))}
+.inner .site-head:not(.is-solid){background:linear-gradient(180deg,rgba(4,38,88,.45),rgba(4,38,88,0))}
 .menu-open .site-head .tag{--logo-bg:transparent;--logo-fg:#F0E6C8;box-shadow:none}
 .site-head.is-solid .tag{width:40px;height:62px;box-shadow:none}
 .site-head>nav{flex:1;display:flex;justify-content:center}
