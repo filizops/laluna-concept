@@ -520,16 +520,6 @@ p{max-width:62ch}
 }
 @media (prefers-reduced-motion:reduce){.rmap-plane{animation:none}.pin::after{animation:none}}
 
-/* tonight at Laluna */
-.tonight-grid{display:grid;grid-template-columns:minmax(180px,300px) 1fr;gap:clamp(32px,6vw,100px);align-items:center}
-.tonight-moon svg{width:100%;height:auto;display:block;filter:drop-shadow(0 0 0 transparent)}
-.tonight h2{font-size:var(--fs-h2)}
-.tonight-line{font-family:var(--serif);font-style:italic;font-size:clamp(21px,2vw,27px);line-height:1.35;margin-top:16px;max-width:36ch}
-.tonight-facts{gap:14px 44px;margin-top:28px}
-.tonight-facts dd{font-family:var(--serif);font-size:24px;font-weight:400;margin-top:2px}
-.tonight-note{margin-top:24px;opacity:.85;max-width:48ch}
-@media (max-width:700px){.tonight-grid{grid-template-columns:1fr}.tonight-moon{width:150px}}
-
 /* language switch */
 .lang-mini{display:flex;gap:2px;font-size:13px}
 .lang-mini a{text-decoration:none;padding:6px 7px;border-radius:999px;opacity:.75}
