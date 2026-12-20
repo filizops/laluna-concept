@@ -1,6 +1,7 @@
 /* Laluna — site behaviour. No dependencies; works from a server or straight from disk. */
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const T = window.LALUNA_T;
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   const $ = (s, r = document) => r.querySelector(s);
@@ -14,7 +15,7 @@
     panel.classList.toggle('is-open', open);
     document.body.classList.toggle('menu-open', open);
     btn.setAttribute('aria-expanded', open);
-    btn.textContent = open ? 'Close' : 'Menu';
+    btn.textContent = open ? T.close : T.menu;
     document.body.style.overflow = open ? 'hidden' : '';
   }
   btn.addEventListener('click', () => setMenu(!panel.classList.contains('is-open')));
@@ -228,9 +229,9 @@
     });
     form.addEventListener('submit', e => {
       e.preventDefault();
-      if (!arr.value || !dep.value) { msg.textContent = 'Choose your arrival and departure dates.'; (arr.value ? dep : arr).focus(); return; }
-      if (dep.value <= arr.value) { msg.textContent = 'Departure must be after arrival.'; dep.focus(); return; }
-      msg.textContent = 'Opening the Laluna booking page in a new tab…';
+      if (!arr.value || !dep.value) { msg.textContent = T.chooseDates; (arr.value ? dep : arr).focus(); return; }
+      if (dep.value <= arr.value) { msg.textContent = T.depAfter; dep.focus(); return; }
+      msg.textContent = T.opening;
       const q = new URLSearchParams({ Hotel: 12431, Chain: 5154, config: 'Laluna_SBE', theme: 'Laluna_SBE', adult: form.adult.value, child: 0, src: 'laluna', arrive: arr.value, depart: dep.value });
       window.open('https://be.synxis.com/?' + q, '_blank', 'noopener');
     });
@@ -243,10 +244,10 @@
       e.preventDefault();
       if (!form.reportValidity()) return;
       const f = Object.fromEntries(new FormData(form));
-      const subject = (form.dataset.subject || 'Enquiry') + (f.name ? ' from ' + f.name : '');
+      const subject = (form.dataset.subject || T.enquiry) + (f.name ? T.from + f.name : '');
       const body = Object.entries(f).filter(([k]) => k !== 'message').map(([k, v]) => `${k[0].toUpperCase() + k.slice(1)}: ${v}`).join('\n') + '\n\n' + (f.message || '');
       location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      status.textContent = 'Your email app should open with the message ready to send. If it does not, write to ' + form.dataset.to + '.';
+      status.textContent = T.mailOpen + form.dataset.to + '.';
     });
   });
 })();
