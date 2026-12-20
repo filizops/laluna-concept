@@ -580,12 +580,35 @@ html:lang(es){--serif:"Didot","Bodoni Moda","Bodoni 72",Georgia,serif}
 .compare tbody th{width:150px;font-weight:500;font-size:14px;opacity:.75;position:sticky;left:0;background:var(--mist);z-index:1}
 .compare .r-where td{font-family:var(--serif);font-style:italic;font-size:17px}
 .compare thead th{padding-right:clamp(10px,1.6vw,22px)}
-.compare .c-price{display:block;margin-top:8px;font-size:14px;opacity:.85}
-.compare .c-price i{font-family:var(--serif);font-style:normal;font-size:26px;opacity:1}
-.compare .c-btns{display:flex;flex-direction:column;gap:8px;margin-top:16px}
-.compare .c-btns .pill{text-align:center;padding:11px 14px;font-weight:500}
+.c-price{display:block;margin-top:8px;font-size:14px;opacity:.85}
+.c-price i{font-family:var(--serif);font-style:normal;font-size:26px;opacity:1}
+.c-btns{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.c-btns .pill{text-align:center;padding:11px 14px;font-weight:500}
 .compare tbody tr:first-child th,.compare tbody tr:first-child td{border-top:1px solid rgba(6,52,121,.16)}
 .compare [hidden]{display:none}
 .compare-sec .fine{margin-top:18px}
 @media (max-width:700px){.compare{min-width:560px}.compare tbody th{width:104px;padding-right:10px}}
 @media (min-width:1000px){.compare thead b{display:block;min-height:2.3em}}
+
+/* Comparison on phones: swipeable cards instead of a cramped table */
+.compare-cards{display:none}
+.c-card[hidden]{display:none}
+@media (max-width:700px){
+  .compare-scroll{display:none}
+  .compare-cards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:clamp(24px,6vw,36px) calc(var(--gutter) * -1) 0;padding:0 var(--gutter) 6px;scroll-padding:0 var(--gutter)}
+  .compare-cards::-webkit-scrollbar{display:none}
+  .c-card{flex:0 0 80%;scroll-snap-align:start;background:var(--paper);padding-bottom:18px}
+  .c-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+  .c-card h3{font-size:24px;line-height:1.15;margin:16px 16px 0}
+  .c-card .c-price{margin:8px 16px 0}
+  .c-card dl{margin:14px 16px 0}
+  .c-card dl div{display:grid;grid-template-columns:104px 1fr;gap:10px;padding:10px 0;border-top:1px solid rgba(6,52,121,.16);font-size:15px;line-height:1.4}
+  .c-card dt{font-size:13px;opacity:.75;padding-top:2px}
+  .c-card dd{margin:0}
+  .c-card .c-btns{margin:14px 16px 0}
+}
+@media (max-width:700px){
+  .compare-pick{gap:8px;margin-top:22px}
+  .compare-pick legend{margin-bottom:8px}
+  .chip span{padding:8px 13px;font-size:14px}
+}

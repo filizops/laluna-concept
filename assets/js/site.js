@@ -323,7 +323,7 @@
   const live = document.getElementById('compare-live');
   const apply = () => {
     const on = boxes.filter(b => b.checked).map(b => b.dataset.col);
-    table.querySelectorAll('[data-col]').forEach(c => { c.hidden = !on.includes(c.dataset.col); });
+    document.querySelectorAll('table.compare [data-col], .compare-cards [data-col]').forEach(c => { c.hidden = !on.includes(c.dataset.col); });
     boxes.forEach(b => { b.disabled = b.checked && on.length <= 2; });
     if (live) live.textContent = on.length + ' / ' + boxes.length;
   };
