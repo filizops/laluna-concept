@@ -1,12 +1,13 @@
 /* =========================================================
    Laluna — design concept
-   Blue from the logo, moonlight, pale mist. Paragon for titles (DM Serif Display as fallback
-   until the licensed webfont files are in assets/fonts/), Jost (sans serif) for all other text.
+   Blue from the logo, moonlight, pale mist. Paragon for titles, Jost (sans serif) for all other text.
    ========================================================= */
-/* Paragon (titles) — files in assets/fonts/ */
-@font-face{font-family:"Paragon";src:url("../fonts/Paragon-Regular.woff2") format("woff2"),url("../fonts/Paragon-Regular.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"Paragon";src:url("../fonts/Paragon-Italic.woff2") format("woff2"),url("../fonts/Paragon-Italic.otf") format("opentype");font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:"Paragon";src:url("../fonts/Paragon-Bold.woff2") format("woff2"),url("../fonts/Paragon-Bold.otf") format("opentype");font-weight:700;font-style:normal;font-display:swap}
+/* Paragon (titles) — free for commercial use, see assets/fonts/Paragon-License.txt.
+   No bold cut. The italic file lacks ì í ò ó (added from its own accents) and ñ ¿ ¡,
+   so Spanish pages use the regular cut slanted. */
+@font-face{font-family:"Paragon";src:url("../fonts/Paragon-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Paragon";src:url("../fonts/Paragon-Italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Paragon Upright";src:url("../fonts/Paragon-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
 :root{
   --ink:#063479;        /* Laluna blue, sampled from the logo */
   --ink-deep:#042658;
@@ -556,3 +557,5 @@ p{max-width:62ch}
 .primary a,.head-link,.menu-btn,.lang-mini a{font-family:var(--ui);font-weight:500;letter-spacing:.02em}
 .primary a{font-size:14.5px}
 .site-head .book{font-family:var(--ui);font-weight:500;letter-spacing:.02em}
+
+html:lang(es){--serif:"Paragon Upright","DM Serif Display","Didot",Georgia,serif}
