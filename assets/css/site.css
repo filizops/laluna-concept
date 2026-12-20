@@ -627,3 +627,19 @@ html:lang(es){--serif:"Didot","Bodoni Moda","Bodoni 72",Georgia,serif}
   .booking label{padding:10px 16px}
   .round{width:40px;height:40px}
 }
+
+/* ---------- Praise: quotes from guests and the press, one at a time ---------- */
+.praise{text-align:center;background:var(--paper)}
+.praise .eyebrow{max-width:none;text-align:center;font:600 13px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--hover);margin-bottom:18px}
+.praise h2{font-size:var(--fs-h2);line-height:1.1}
+.praise-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:clamp(20px,2.5vw,32px);outline-offset:6px}
+.praise-track::-webkit-scrollbar{display:none}
+.praise-slide{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;justify-content:center;padding:0 clamp(0px,8vw,140px)}
+.praise-slide blockquote{font-family:var(--serif);font-size:clamp(23px,2.6vw,36px);line-height:1.3;text-wrap:balance;max-width:26em;margin:0 auto}
+.praise-slide figcaption{margin-top:22px;font-size:15px;opacity:.8}
+.praise-slide figcaption::before{content:"\2014\00a0"}
+.praise-dots{display:flex;justify-content:center;gap:4px;margin-top:clamp(28px,3.5vw,44px)}
+.praise-dots button{width:28px;height:28px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.praise-dots button::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.6;transition:all .25s}
+.praise-dots button[aria-current="true"]::before{width:14px;height:14px;background:none;border:1.5px solid currentColor;opacity:1;box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 9px currentColor}
+.praise-dots button:focus-visible{outline:2px solid var(--hover);outline-offset:1px;border-radius:50%}

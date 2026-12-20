@@ -330,3 +330,19 @@
   boxes.forEach(b => b.addEventListener('change', apply));
   apply();
 })();
+
+/* ---------- praise carousel: dots, swipe and arrow keys ---------- */
+(() => {
+  const track = document.querySelector('.praise-track');
+  if (!track) return;
+  const dots = [...document.querySelectorAll('.praise-dots button')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const go = i => track.scrollTo({ left: Math.max(0, Math.min(dots.length - 1, i)) * track.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
+  const cur = () => Math.round(track.scrollLeft / track.clientWidth);
+  track.addEventListener('scroll', () => { const i = cur(); dots.forEach((d, k) => d.setAttribute('aria-current', k === i ? 'true' : 'false')); }, { passive: true });
+  dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+  track.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(cur() + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur() - 1); }
+  });
+})();
