@@ -579,8 +579,13 @@ html:lang(es){--serif:"Didot","Bodoni Moda","Bodoni 72",Georgia,serif}
 .compare thead b{font-family:var(--serif);font-weight:400;font-size:clamp(20px,1.9vw,26px);line-height:1.15}
 .compare tbody th{width:150px;font-weight:500;font-size:14px;opacity:.75;position:sticky;left:0;background:var(--mist);z-index:1}
 .compare .r-where td{font-family:var(--serif);font-style:italic;font-size:17px}
-.compare .r-price td{font-family:var(--serif);font-size:26px}
-.compare .r-cta td,.compare .r-cta th{border-bottom:0;padding-top:22px}
+.compare thead th{padding-right:clamp(10px,1.6vw,22px)}
+.compare .c-price{display:block;margin-top:8px;font-size:14px;opacity:.85}
+.compare .c-price i{font-family:var(--serif);font-style:normal;font-size:26px;opacity:1}
+.compare .c-btns{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.compare .c-btns .pill{text-align:center;padding:11px 14px;font-weight:500}
+.compare tbody tr:first-child th,.compare tbody tr:first-child td{border-top:1px solid rgba(6,52,121,.16)}
 .compare [hidden]{display:none}
 .compare-sec .fine{margin-top:18px}
 @media (max-width:700px){.compare{min-width:560px}.compare tbody th{width:104px;padding-right:10px}}
+@media (min-width:1000px){.compare thead b{display:block;min-height:2.3em}}
