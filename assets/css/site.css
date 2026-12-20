@@ -1,6 +1,6 @@
 /* =========================================================
    Laluna — design concept
-   Blue from the logo, moonlight, pale mist. Paragon for headings only, Jost (sans serif) for all other text.
+   Blue from the logo, moonlight, pale mist. Didot for headings only, Jost (sans serif) for all other text.
    ========================================================= */
 /* Paragon (titles) — free for commercial use, see assets/fonts/Paragon-License.txt.
    No bold cut. The italic file lacks ì í ò ó (added from its own accents) and ñ ¿ ¡,
@@ -18,7 +18,7 @@
   --moon:#F0E6C8;       /* text on blue, the crescent */
   --mango:#E7B46A;      /* sunset accent, used sparingly */
   --dusk:#3A2F5E;
-  --serif:"Paragon","DM Serif Display","Didot",Georgia,serif;
+  --serif:"Didot","Bodoni Moda","Bodoni 72",Georgia,serif;  /* headings: Didot where installed (Apple), Bodoni Moda webfont elsewhere */
   --ui:"Jost","Futura","Avenir Next",system-ui,sans-serif;
   --sans:"Jost","Futura","Avenir Next",system-ui,-apple-system,"Segoe UI",sans-serif;  /* all body text is sans serif */
   --gutter:clamp(20px,4vw,64px);
@@ -548,4 +548,4 @@ p{max-width:62ch}
 .primary a{font-family:var(--sans);font-weight:400;letter-spacing:.01em;font-size:clamp(14.5px,1.32vw,17px)}  /* nav labels in sans serif */
 .site-head .book{font-family:var(--ui);font-weight:500;letter-spacing:.02em}
 
-html:lang(es){--serif:"Paragon Upright","DM Serif Display","Didot",Georgia,serif}
+html:lang(es){--serif:"Didot","Bodoni Moda","Bodoni 72",Georgia,serif}
