@@ -20,7 +20,7 @@ body{font-weight:300}
 /* Coloured letters */
 .intro h1,.section h2,.family h2{color:var(--ink)}
 .family blockquote{border-left-color:var(--sand);color:var(--ink)}
-.family cite,.blend figcaption span,.explore span{color:var(--clay);opacity:1}
+.family cite{color:var(--clay);opacity:1}
 .blend figcaption{color:var(--ink)}
 .explore b{color:var(--ink)}
 .textlink{color:var(--clay);border-bottom-color:var(--sand)}
@@ -30,8 +30,5 @@ body{font-weight:300}
 .press-main cite,.press-list span,.moment .when{color:var(--sand);opacity:1;font-weight:400}
 .section.dark .press-main blockquote{color:var(--moon)}
 
-/* Engraved statue between the intro and the story */
-.boho-divider{display:flex;align-items:center;justify-content:center;gap:clamp(18px,4vw,56px);padding:0 var(--gutter);margin:-24px 0 clamp(8px,2vw,24px)}
-.boho-divider::before,.boho-divider::after{content:"";flex:1;max-width:260px;height:1px;background:linear-gradient(90deg,transparent,var(--sand))}
-.boho-divider::after{transform:scaleX(-1)}
-.boho-divider img{background:none;height:clamp(190px,24vw,300px);width:auto}
+/* Engraved statue beside the story text */
+.boho-statue{display:block;float:right;width:clamp(96px,14vw,190px);height:auto;margin:6px 0 14px clamp(16px,2.4vw,34px);background:none}

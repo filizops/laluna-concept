@@ -558,7 +558,7 @@ html:lang(es){--serif:"Didot","Bodoni Moda","Bodoni 72",Georgia,serif}
 .menu b,.acc summary{font-size:23px}
 
 /* Boho variant: decorative pieces exist in the markup but only show with boho.css */
-.boho-divider{display:none}
+.boho-statue{display:none}
 
 /* Room comparison */
 .compare-sec{padding-top:0}
