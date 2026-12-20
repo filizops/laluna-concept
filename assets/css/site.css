@@ -555,7 +555,7 @@ p{max-width:62ch}
 /* the header bar with the section icons is the one sans-serif place */
 .site-head{font-family:var(--ui)}
 .primary a,.head-link,.menu-btn,.lang-mini a{font-family:var(--ui);font-weight:500;letter-spacing:.02em}
-.primary a{font-size:14.5px}
+.primary a{font-family:var(--serif);font-weight:400;letter-spacing:.01em;font-size:clamp(14.5px,1.32vw,17px)}  /* section labels in Paragon */
 .site-head .book{font-family:var(--ui);font-weight:500;letter-spacing:.02em}
 
 html:lang(es){--serif:"Paragon Upright","DM Serif Display","Didot",Georgia,serif}
