@@ -250,3 +250,66 @@
     });
   });
 })();
+
+/* ---------- resort map: 3D tilt, pins and place cards ---------- */
+(() => {
+  const map = document.querySelector('.rmap');
+  if (!map) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const places = JSON.parse(document.getElementById('places').textContent);
+  const order = Object.keys(places);
+  const plane = map.querySelector('.rmap-plane'), stage = map.querySelector('.rmap-stage');
+  const card = document.getElementById('place');
+  const el = s => card.querySelector(s);
+  const triggers = [...map.querySelectorAll('[data-place]')];
+  let current = null, opener = null;
+
+  // the photo tilts gently towards the pointer, like a model on a table
+  if (!reduce && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    stage.addEventListener('pointermove', e => {
+      const r = stage.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      plane.style.setProperty('--ry', (x * 9).toFixed(2) + 'deg');
+      plane.style.setProperty('--rx', (20 + y * 10).toFixed(2) + 'deg');
+    });
+    stage.addEventListener('pointerleave', () => { plane.style.setProperty('--ry', '0deg'); plane.style.setProperty('--rx', '20deg'); });
+    plane.addEventListener('animationend', () => { plane.style.animation = 'none'; }, { once: true });
+  }
+  // on phones, start with the middle of the resort in view
+  if (stage.scrollWidth > stage.clientWidth) stage.scrollLeft = (stage.scrollWidth - stage.clientWidth) * .32;
+
+  function open(key, from) {
+    const p = places[key]; if (!p) return;
+    current = key; opener = from || opener;
+    el('.place-img').src = p.img; el('.place-img').alt = p.alt;
+    el('#place-title').textContent = p.title;
+    el('.place-text').textContent = p.text;
+    el('.place-facts').innerHTML = p.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+    el('.place-link').href = p.link[0]; el('.place-link').textContent = p.link[1];
+    triggers.forEach(t => {
+      const on = t.dataset.place === key;
+      t.classList.contains('pin') ? t.setAttribute('aria-expanded', on) : t.setAttribute('aria-pressed', on);
+    });
+    card.hidden = false;
+    card.style.animation = 'none'; card.offsetHeight; card.style.animation = '';
+    el('.place-close').focus({ preventScroll: true });
+    // bring the pin into view on phones
+    const pin = map.querySelector(`.pin[data-place="${key}"]`);
+    if (stage.scrollWidth > stage.clientWidth) stage.scrollTo({ left: pin.offsetLeft - stage.clientWidth / 2 + plane.offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+  }
+  function close() {
+    card.hidden = true; current = null;
+    triggers.forEach(t => t.removeAttribute(t.classList.contains('pin') ? 'aria-expanded' : 'aria-pressed'));
+    if (opener) opener.focus({ preventScroll: true });
+  }
+  triggers.forEach(t => {
+    if (t.classList.contains('pin')) t.setAttribute('aria-controls', 'place');
+    t.addEventListener('click', () => open(t.dataset.place, t));
+  });
+  el('.place-close').addEventListener('click', close);
+  el('.place-next').addEventListener('click', () => open(order[(order.indexOf(current) + 1) % order.length]));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !card.hidden) close(); });
+  document.addEventListener('click', e => {
+    if (!card.hidden && !card.contains(e.target) && !e.target.closest('[data-place]')) close();
+  });
+})();
