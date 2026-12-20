@@ -674,3 +674,11 @@ html:lang(es){--serif:"Didot","Bodoni Moda","Bodoni 72",Georgia,serif}
 .bk-done[hidden]{display:none}
 @media (max-width:900px){.bk-wrap{grid-template-columns:1fr}.bk-card{position:static}}
 @media (max-width:700px){.bk-form .form{grid-template-columns:1fr}.bk-form .full{grid-column:auto}}
+
+/* Hub pages: list of cards, each opening its own page */
+.hub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:clamp(28px,3.5vw,52px)}
+.hub-card{display:flex;flex-direction:column}
+.hub-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.hub-card h3{font-size:var(--fs-h3);line-height:1.12;margin-top:20px}
+.hub-card p{margin-top:10px;flex:1;font-size:16px}
+.hub-card .links{margin-top:18px}
