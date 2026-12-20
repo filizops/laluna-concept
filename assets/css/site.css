@@ -550,8 +550,8 @@ p{max-width:62ch}
 
 html:lang(es){--serif:"Didot","Bodoni Moda","Bodoni 72",Georgia,serif}
 
-/* Didot is a high-contrast face: at small sizes the hairlines fade, so small Didot text gets more weight. */
-.blend figcaption,.moment .when,.press-list q,.room .where,.menu b,.acc summary,.table td:first-child,.price-tag b,.pkg .from b,.tiers .amt,.contact-grid a,.contact-grid address,.note blockquote,.family blockquote,.day-end,.moonline{font-weight:600}
+/* Didot is a high-contrast face: at small sizes the hairlines fade, so small text uses the Bodoni Moda webfont (real weights, also in italic; Apple's Didot has no bold italic) at weight 600. */
+.blend figcaption,.moment .when,.press-list q,.room .where,.menu b,.acc summary,.table td:first-child,.price-tag b,.pkg .from b,.tiers .amt,.contact-grid a,.contact-grid address,.note blockquote,.family blockquote,.day-end,.moonline{font-family:"Bodoni Moda","Didot",Georgia,serif;font-weight:600}
 .blend figcaption{font-size:clamp(22px,2vw,28px);line-height:1.2}
 .moment .when{font-size:24px}
 .press-list q{font-size:23px}
