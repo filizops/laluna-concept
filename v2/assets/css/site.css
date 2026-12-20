@@ -745,6 +745,11 @@ body.calm .pill{padding:11px 20px}
 .acc .ans .menu p,.menu-cols2 .menu p{font-size:15px;margin-top:3px;line-height:1.45}
 .acc .ans .menu .price{font-size:15px}
 @media (min-width:1000px){.acc .ans>ul.menu{column-count:2;column-gap:clamp(32px,5vw,72px)}.acc .ans>ul.menu li{break-inside:avoid}}
+/* mobile menu: aligned icons, readable secondary links */
+.menu-panel .big li:first-child a{padding-left:0}
+.menu-panel .big a{gap:18px}
+.menu-panel .more{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;font-size:17px}
+.menu-panel .more a{opacity:1;font-weight:500}
 /* photos: galleries, tiles, bands */
 .gal{display:grid;gap:12px;margin-top:clamp(24px,3vw,40px)}
 .gal.g2{grid-template-columns:repeat(2,1fr)}.gal.g3{grid-template-columns:repeat(3,1fr)}.gal.g4{grid-template-columns:repeat(4,1fr)}
