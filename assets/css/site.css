@@ -1,10 +1,12 @@
 /* =========================================================
    Laluna — design concept
-   Blue from the logo, moonlight, pale mist. Paragon Argo for titles (DM Serif Display as fallback
+   Blue from the logo, moonlight, pale mist. Paragon for titles (DM Serif Display as fallback
    until the licensed webfont files are in assets/fonts/), Jost (sans serif) for all other text.
    ========================================================= */
-/* Paragon Argo — commercial font: put the licensed files in assets/fonts/ with these names */
-@font-face{font-family:"Paragon Argo";src:local("Paragon Argo"),local("ParagonArgo-Regular"),url("../fonts/ParagonArgo-Regular.woff2") format("woff2"),url("../fonts/ParagonArgo-Regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+/* Paragon (titles) — files in assets/fonts/ */
+@font-face{font-family:"Paragon";src:url("../fonts/Paragon-Regular.woff2") format("woff2"),url("../fonts/Paragon-Regular.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Paragon";src:url("../fonts/Paragon-Italic.woff2") format("woff2"),url("../fonts/Paragon-Italic.otf") format("opentype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Paragon";src:url("../fonts/Paragon-Bold.woff2") format("woff2"),url("../fonts/Paragon-Bold.otf") format("opentype");font-weight:700;font-style:normal;font-display:swap}
 :root{
   --ink:#063479;        /* Laluna blue, sampled from the logo */
   --ink-deep:#042658;
@@ -15,7 +17,7 @@
   --moon:#F0E6C8;       /* text on blue, the crescent */
   --mango:#E7B46A;      /* sunset accent, used sparingly */
   --dusk:#3A2F5E;
-  --serif:"Paragon Argo","Paragon","DM Serif Display","Didot",Georgia,serif;
+  --serif:"Paragon","DM Serif Display","Didot",Georgia,serif;
   --ui:"Jost","Futura","Avenir Next",system-ui,sans-serif;
   --sans:"Jost","Futura","Avenir Next",system-ui,-apple-system,"Segoe UI",sans-serif;  /* all body text is sans serif */
   --gutter:clamp(20px,4vw,64px);
