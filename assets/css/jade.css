@@ -39,3 +39,5 @@
 
 /* Rooms: roomier rhythm between the cards */
 .jade .rooms{gap:clamp(64px,8vw,120px)}
+/* Vow renewals: wide photo, so the crop keeps both the couple and the bouquet */
+.jade .pcards.three .pcard[href="vows.html"] .pcard-img img{aspect-ratio:3/2;object-position:35% 50%}

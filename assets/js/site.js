@@ -176,18 +176,25 @@
 
   /* ---------- header colour, sub-nav, moon-phase indicator ---------- */
   const phase = $('#phaseShadow');
-  const subLinks = $$('.subnav a');
-  const subTargets = subLinks.map(a => $(a.getAttribute('href'))).filter(Boolean);
+  // only links to a section of this page: "back" links such as "All rooms" are never the current one
+  const subItems = $$('.subnav a[href^="#"]').map(a => ({ a, t: $(a.getAttribute('href')) })).filter(x => x.t);
+  let subOn = -1;
   const drawChrome = () => {
     // see-through over the opening blue or photo, then solid Laluna blue for the rest of the page
     head.dataset.on = 'dark';
     const past = hero ? hero.getBoundingClientRect().bottom < 90 : scrollY > 40;
     head.classList.toggle('is-solid', past);
     if (phase) phase.setAttribute('cx', 15 - 28 * clamp(scrollY / (document.documentElement.scrollHeight - innerHeight)));
-    if (subTargets.length) {
+    if (subItems.length) {
       let on = 0;
-      subTargets.forEach((t, i) => { if (t.getBoundingClientRect().top < innerHeight * .4) on = i; });
-      subLinks.forEach((a, i) => a.classList.toggle('is-active', i === on));
+      subItems.forEach((x, i) => { if (x.t.getBoundingClientRect().top < innerHeight * .4) on = i; });
+      if (on !== subOn) {
+        subOn = on;
+        subItems.forEach((x, i) => x.a.classList.toggle('is-active', i === on));
+        // on phones the bar scrolls sideways: keep the current section in view
+        const a = subItems[on].a, bar = a.closest('ul'), b = bar.getBoundingClientRect(), r = a.getBoundingClientRect();
+        bar.scrollTo({ left: bar.scrollLeft + r.left - b.left - (b.width - r.width) / 2, behavior: reduce ? 'auto' : 'smooth' });
+      }
     }
   };
 
@@ -363,8 +370,8 @@
   if (q.get('depart')) dep.value = q.get('depart');
   if (q.get('adult')) form.adult.value = q.get('adult');
   if (q.get('room')) form.room.value = q.get('room');
-  bump(); if (q.get('depart')) dep.value = q.get('depart');
-  const nightsBetween = () => arr.value && dep.value ? Math.round((new Date(dep.value) - new Date(arr.value)) / 864e5) : 0;
+  bump();
+  const nightsBetween = () => arr.value && dep.value > arr.value ? Math.round((new Date(dep.value) - new Date(arr.value)) / 864e5) : 0;
   const state = () => {
     const opt = form.room.selectedOptions[0], mealOpt = form.meal.selectedOptions[0];
     const adults = +form.adult.value, kids = +form.child.value;
@@ -374,6 +381,7 @@
   const row = (k, v, cls) => `<div${cls ? ` class="${cls}"` : ''}><dt>${k}</dt><dd>${v}</dd></div>`;
   const render = () => {
     const s = state(), warn = [];
+    if (arr.value && dep.value && !s.nights) warn.push(T.depAfter);
     if (s.max && s.guests > s.max) warn.push(B.tooMany(s.max));
     if (s.kind === 'cottage' && s.kids) warn.push(B.kids);
     $('#bk-warn').textContent = warn.join(' ');
@@ -390,7 +398,7 @@
     } else if (!s.rate) h += row('', B.pickRoom);
     $('#bk-sum').innerHTML = h;
     const e = new URLSearchParams({ Hotel: 12431, Chain: 5154, config: 'Laluna_SBE', theme: 'Laluna_SBE', src: 'laluna', adult: s.adults, child: s.kids });
-    if (arr.value) e.set('arrive', arr.value); if (dep.value) e.set('depart', dep.value);
+    if (s.nights) { e.set('arrive', arr.value); e.set('depart', dep.value); }
     $('#bk-engine').href = 'https://be.synxis.com/?' + e;
   };
   arr.addEventListener('change', () => { bump(); render(); });
