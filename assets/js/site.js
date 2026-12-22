@@ -159,7 +159,7 @@
   if (explore && matchMedia('(hover:hover) and (pointer:fine)').matches) {
     const peek = document.createElement('img'); peek.className = 'peek'; peek.alt = ''; document.body.append(peek);
     $$('a', explore).forEach(a => {
-      a.addEventListener('mouseenter', () => { peek.src = $('img', a).src; peek.classList.add('on'); });
+      a.addEventListener('mouseenter', () => { peek.src = $('img', a).currentSrc || $('img', a).src; peek.classList.add('on'); });
       a.addEventListener('mouseleave', () => peek.classList.remove('on'));
     });
     explore.addEventListener('mousemove', e => { peek.style.left = e.clientX + 'px'; peek.style.top = e.clientY + 'px'; });
@@ -214,7 +214,7 @@
     $$('.room-thumbs button', room).forEach((b, i, all) => b.addEventListener('click', () => {
       const t = $('img', b);
       main.style.opacity = 0;
-      setTimeout(() => { main.src = t.src; main.alt = t.alt; main.style.opacity = 1; }, 180);
+      setTimeout(() => { main.srcset = t.srcset; main.src = t.src; main.alt = t.alt; main.style.opacity = 1; }, 180);
       all.forEach(x => x.setAttribute('aria-pressed', x === b));
     }));
   });

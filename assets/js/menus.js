@@ -1,4 +1,4 @@
-/* Food and drink menus on phones: each section opens with a tap */
+/* Food, spa and Grenada pages on phones: these sections open with a tap */
 (() => {
   const secs = [...document.querySelectorAll('.section[data-fold]')];
   const phone = matchMedia('(max-width:700px)');
@@ -16,7 +16,7 @@
         b.type = 'button'; b.className = 'fold-btn';
         const t = document.createElement('span'); t.textContent = h.textContent; b.append(t);
         if (s.dataset.hint) { const n = document.createElement('small'); n.textContent = s.dataset.hint; b.append(n); }
-        const panel = s.querySelector('.stack'); panel.id = s.id + '-list';
+        const panel = s.querySelector('.stack') || s.querySelector('.body'); panel.id = s.id + '-list';
         b.setAttribute('aria-controls', panel.id);
         b.addEventListener('click', () => { set(s, !s.classList.contains('is-open')); refresh(); });
         h.replaceChildren(b); set(s, s.classList.contains('is-open'));

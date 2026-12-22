@@ -13,8 +13,10 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400..700;1,400..700&amp;family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet"/>
 <link href="assets/css/site.css?v=u10456" rel="stylesheet"/>
+<link href="assets/css/menus.css?v=2" rel="stylesheet"/>
+<script>document.documentElement.classList.add('js')</script>
 <link href="spa-menu.html" hreflang="en" rel="alternate"/><link href="it/rejuvenate.html" hreflang="it" rel="alternate"/><link href="es/rejuvenate.html" hreflang="es" rel="alternate"/></head>
-<body class="inner calm">
+<body class="inner calm menus folds spa-menu">
 <a class="skip" href="#main">Skip to content</a>
 <svg aria-hidden="true" height="0" style="position:absolute" width="0">
 <defs>
@@ -85,7 +87,7 @@
 </div>
 <main id="main">
 <section class="phero" data-theme="dark" style="height:46vh;min-height:400px">
-<div class="phero-img"><img alt="An open-air treatment room in the spa" fetchpriority="high" src="assets/img/lal-30.jpg"/></div>
+<div class="phero-img"><img alt="An open-air treatment room in the spa" fetchpriority="high" src="assets/img/lal-30.jpg" srcset="assets/img/w/lal-30-480.webp 480w, assets/img/w/lal-30-800.webp 800w, assets/img/w/lal-30-1200.webp 1200w, assets/img/w/lal-30-1600.webp 1600w" sizes="(max-width:860px) 229vw, 100vw"/></div>
 <div class="phero-copy">
 <h1>The spa menu</h1>
 <p>Face, body, rituals and hands and feet, by Balinese therapists.</p>
@@ -101,7 +103,7 @@
 <li><a href="#policy">Policy</a></li>
 </ul>
 </nav>
-<section aria-labelledby="face-t" class="section " data-theme="light" id="face">
+<section aria-labelledby="face-t" class="section " data-theme="light" id="face" data-fold="first">
 <div class="wrap">
 <div class="lead-row">
 <h2 id="face-t">Face treatments</h2>
@@ -115,7 +117,7 @@
 </div>
 </div>
 </section>
-<section aria-labelledby="massages-t" class="section paper" data-theme="light" id="massages">
+<section aria-labelledby="massages-t" class="section paper" data-theme="light" id="massages" data-fold="">
 <div class="wrap">
 <div class="lead-row">
 <h2 id="massages-t">Body massages</h2>
@@ -131,7 +133,7 @@
 </div>
 </div>
 </section>
-<section aria-labelledby="both-t" class="section " data-theme="light" id="both">
+<section aria-labelledby="both-t" class="section " data-theme="light" id="both" data-fold="">
 <div class="wrap">
 <div class="lead-row">
 <h2 id="both-t">Best of both worlds</h2>
@@ -145,7 +147,7 @@
 </div>
 </div>
 </section>
-<section aria-labelledby="rituals-t" class="section paper" data-theme="light" id="rituals">
+<section aria-labelledby="rituals-t" class="section paper" data-theme="light" id="rituals" data-fold="">
 <div class="wrap">
 <div class="lead-row">
 <h2 id="rituals-t">Rituals for head, hands and feet</h2>
@@ -158,7 +160,7 @@
 </div>
 </div>
 </section>
-<section aria-labelledby="policy-t" class="section " data-theme="light" id="policy">
+<section aria-labelledby="policy-t" class="section " data-theme="light" id="policy" data-fold="last">
 <div class="wrap">
 <div class="lead-row">
 <h2 id="policy-t">Spa policy and gift certificates</h2>
@@ -240,6 +242,7 @@
 <circle cx="15" cy="15" fill="none" r="13.5" stroke="#063479" stroke-opacity=".35"></circle>
 </svg>
 <script src="assets/js/i18n.js?v=287b4ed6"></script>
-<script src="assets/js/site.js?v=m5"></script>
+<script src="assets/js/site.js?v=m6"></script>
+<script src="assets/js/menus.js?v=2"></script>
 </body>
 </html>
