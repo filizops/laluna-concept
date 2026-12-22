@@ -186,11 +186,14 @@
     head.classList.toggle('is-solid', past);
     if (phase) phase.setAttribute('cx', 15 - 28 * clamp(scrollY / (document.documentElement.scrollHeight - innerHeight)));
     if (subItems.length) {
-      let on = 0;
-      subItems.forEach((x, i) => { if (x.t.getBoundingClientRect().top < innerHeight * .4) on = i; });
+      // a folded menu section is only "current" once it is open
+      const folded = t => t.querySelector('.fold-btn[aria-expanded="false"]');
+      let on = subItems.findIndex(x => !folded(x.t));
+      subItems.forEach((x, i) => { if (!folded(x.t) && x.t.getBoundingClientRect().top < innerHeight * .4) on = i; });
       if (on !== subOn) {
         subOn = on;
         subItems.forEach((x, i) => x.a.classList.toggle('is-active', i === on));
+        if (on < 0) return;
         // on phones the bar scrolls sideways: keep the current section in view
         const a = subItems[on].a, bar = a.closest('ul'), b = bar.getBoundingClientRect(), r = a.getBoundingClientRect();
         bar.scrollTo({ left: bar.scrollLeft + r.left - b.left - (b.width - r.width) / 2, behavior: reduce ? 'auto' : 'smooth' });
