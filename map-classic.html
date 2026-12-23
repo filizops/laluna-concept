@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Hotel map | Laluna, Grenada</title>
+<meta content="Explore Laluna from the air: cottages, restaurant, Sunset Bar &amp; Lounge, Asian spa, yoga pavilion, gym and beach on an interactive map." name="description"/>
+<meta content="#063479" name="theme-color"/>
+<meta content="noindex, nofollow" name="robots"/>
+<link href="assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400..700;1,400..700&amp;family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="assets/css/site.css?v=u10458" rel="stylesheet"/>
+<link as="image" imagesizes="(max-width:860px) 190vw, 92vw" imagesrcset="assets/img/w/laluna-aerial-map-hd-480.webp 480w, assets/img/w/laluna-aerial-map-hd-800.webp 800w, assets/img/w/laluna-aerial-map-hd-1200.webp 1200w, assets/img/w/laluna-aerial-map-hd-2700.webp 2700w" rel="preload"/>
+<link href="map.html" hreflang="en" rel="alternate"/><link href="it/map.html" hreflang="it" rel="alternate"/><link href="es/map.html" hreflang="es" rel="alternate"/><link href="assets/css/map2.css?v=m2" rel="stylesheet"/><link href="assets/css/tour.css?v=t4" rel="stylesheet"/></head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<svg aria-hidden="true" height="0" style="position:absolute" width="0">
+<defs>
+<symbol id="logo" viewbox="0 0 75 116">
+<rect height="116" style="fill:var(--logo-bg,#063479)" width="75"></rect>
+<path d="M56.22 6.45A34.17 34.17 0 1 1 2.85 45.26 33.19 33.19 0 1 0 56.22 6.45Z" style="fill:var(--logo-fg,#fff)"></path>
+<g fill="none" stroke-linecap="square" stroke-width=".95" style="stroke:var(--logo-fg,#fff)" transform="translate(0 -36)">
+<path d="M6.5 138.2v5.6h3.6"></path><path d="M17.9 143.8l2.4-5.6 2.4 5.6"></path><path d="M31.4 138.2v5.6h3.6"></path>
+<path d="M43.6 138.2v3.6a2.1 2.1 0 0 0 4.2 0v-3.6"></path><path d="M56.3 143.8v-5.6l4.2 5.6v-5.6"></path><path d="M66.6 143.8l2.4-5.6 2.4 5.6"></path>
+</g>
+</symbol>
+<symbol id="crescent" viewbox="0 0 24 24"><path d="M15.5 2.2A10 10 0 1 0 21.8 15.6 8.2 8.2 0 0 1 15.5 2.2Z" fill="currentColor"></path></symbol>
+<!-- section icons: thin line drawings, same weight as the crescent -->
+<symbol id="i-rooms" viewbox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3"><path d="M4 20V5.5M20 20V5.5M4 5.5h16"></path><path d="M4 5.5q3 4 6 0M14 5.5q3 4 6 0"></path><path d="M4 15.5h16M4 18.5h16"></path><path d="M6.5 15.5v-2a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2"></path></g></symbol>
+<symbol id="i-food" viewbox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3"><path d="M4.5 7.5h15c-.7 3.7-3.6 5.7-7.5 5.7S5.2 11.2 4.5 7.5Z"></path><path d="M12 13.2V19.5M8.5 20h7"></path><path d="M14.5 7.5 17.5 3"></path><path d="M8 7.5a2.2 2.2 0 0 1-1.1-2.9"></path></g></symbol>
+<symbol id="i-spa" viewbox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3"><path d="M12 18c-2.3-2-2.3-7.2 0-10.5 2.3 3.3 2.3 8.5 0 10.5Z"></path><path d="M12 18c-3.6 0-6.6-2.6-7.2-6.6 3.3.2 6 2.5 7.2 6.6Z"></path><path d="M12 18c3.6 0 6.6-2.6 7.2-6.6-3.3.2-6 2.5-7.2 6.6Z"></path><path d="M5 20.8h14"></path></g></symbol>
+<symbol id="i-celebrate" viewbox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3"><circle cx="9.3" cy="14.6" r="4.6"></circle><circle cx="14.7" cy="14.6" r="4.6"></circle><path d="M12 3.2l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7Z"></path></g></symbol>
+<symbol id="i-experience" viewbox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3"><path d="M12 3v13.5"></path><path d="M12 4.5l6 10.5h-6M12 7.5 7 15h5"></path><path d="M4.5 17h15l-2 2.4h-11Z"></path><path d="M3 21.6c1.5 0 1.5-.9 3-.9s1.5.9 3 .9 1.5-.9 3-.9 1.5.9 3 .9 1.5-.9 3-.9 1.5.9 3 .9"></path></g></symbol>
+<symbol id="i-villas" viewbox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3"><path d="M3.5 11 12 4l8.5 7"></path><path d="M5.5 9.5V20h13V9.5"></path><path d="M10.5 20v-4.5h3V20"></path><path d="M12.7 8.3a2 2 0 1 0 1 2.9 1.6 1.6 0 0 1-1-2.9Z"></path></g></symbol>
+<symbol id="i-grenada" viewbox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3"><path d="M12 21c.2-4 .3-7 1.8-10.5"></path><path d="M13.8 10.5C16 8 19.5 8.2 21 9.7M13.8 10.5C14.5 7.8 12.3 5.3 9.5 5M13.8 10.5C11.5 9 8 10 6.5 12M13.8 10.5C15.3 8.6 15.6 6 14.5 4.2"></path><path d="M4 21h16"></path></g></symbol>
+<symbol id="arrow" viewbox="0 0 16 16"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4"></path></symbol>
+<symbol id="arrow-left" viewbox="0 0 16 16"><path d="M15 8H2M7 3 2 8l5 5" fill="none" stroke="currentColor" stroke-width="1.4"></path></symbol>
+<symbol id="down" viewbox="0 0 16 16"><path d="M8 1v13M3 9l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.4"></path></symbol>
+</defs>
+</svg>
+<header class="site-head" data-on="dark">
+<a aria-label="Laluna, home" class="tag" href="index.html"><svg><use href="#logo"></use></svg></a>
+<nav aria-label="Main">
+<ul class="primary">
+<li><a data-nav="stay" href="stay.html"><svg aria-hidden="true" class="ico"><use href="#i-rooms"></use></svg><span>Rooms</span></a></li>
+<li><a data-nav="indulge" href="indulge.html"><svg aria-hidden="true" class="ico"><use href="#i-food"></use></svg><span>Food &amp; Drink</span></a></li>
+<li><a data-nav="rejuvenate" href="rejuvenate.html"><svg aria-hidden="true" class="ico"><use href="#i-spa"></use></svg><span>Spa &amp; Yoga</span></a></li>
+<li><a data-nav="celebrate" href="celebrate.html"><svg aria-hidden="true" class="ico"><use href="#i-celebrate"></use></svg><span>Celebrate</span></a></li>
+<li><a data-nav="experience" href="experience.html"><svg aria-hidden="true" class="ico"><use href="#i-experience"></use></svg><span>Experiences</span></a></li>
+<li><a data-nav="grenada" href="grenada.html"><svg aria-hidden="true" class="ico"><use href="#i-grenada"></use></svg><span>Grenada</span></a></li>
+<li><a data-nav="villas" href="villas-to-own.html"><svg aria-hidden="true" class="ico"><use href="#i-villas"></use></svg><span>Villas to own</span></a></li>
+</ul>
+</nav>
+<div class="head-end">
+<a aria-current="page" class="head-link" data-nav="map" href="map.html">Map &amp; virtual tour</a>
+<a class="head-link" data-nav="specials" href="specials.html">Offers</a>
+<div aria-label="Language" class="lang-mini" translate="no"><a aria-current="true" data-lang="en" href="map.html" hreflang="en" lang="en">EN</a><a data-lang="it" href="it/map.html" hreflang="it" lang="it">IT</a><a data-lang="es" href="es/map.html" hreflang="es" lang="es">ES</a></div>
+<a class="book" href="booking.html">Book direct</a>
+<button aria-controls="menu-panel" aria-expanded="false" class="menu-btn">Menu</button>
+</div>
+</header>
+<div class="menu-panel" id="menu-panel">
+<ul class="big">
+<li><a href="index.html"><svg aria-hidden="true" class="ico"><use href="#crescent"></use></svg>Home</a></li>
+<li><a href="stay.html"><svg aria-hidden="true" class="ico"><use href="#i-rooms"></use></svg>Rooms</a></li>
+<li><a href="indulge.html"><svg aria-hidden="true" class="ico"><use href="#i-food"></use></svg>Food &amp; Drink</a></li>
+<li><a href="rejuvenate.html"><svg aria-hidden="true" class="ico"><use href="#i-spa"></use></svg>Spa &amp; Yoga</a></li>
+<li><a href="celebrate.html"><svg aria-hidden="true" class="ico"><use href="#i-celebrate"></use></svg>Celebrate</a></li>
+<li><a href="experience.html"><svg aria-hidden="true" class="ico"><use href="#i-experience"></use></svg>Experiences</a></li>
+<li><a href="grenada.html"><svg aria-hidden="true" class="ico"><use href="#i-grenada"></use></svg>Grenada</a></li>
+<li><a href="villas-to-own.html"><svg aria-hidden="true" class="ico"><use href="#i-villas"></use></svg>Villas to own</a></li>
+</ul>
+<ul class="more">
+<li><a href="map.html">Map &amp; virtual tour</a></li>
+<li><a href="specials.html">Special offers</a></li>
+<li><a href="grenada.html#story">About Laluna</a></li>
+<li><a href="journal.html">Journal</a></li>
+<li><a href="faq.html">FAQ</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a href="tel:+14734390001">+1 473 439 0001</a></li>
+</ul>
+<div aria-label="Language" class="lang" translate="no"><a aria-current="true" data-lang="en" href="map.html" hreflang="en" lang="en">English</a><a data-lang="it" href="it/map.html" hreflang="it" lang="it">Italiano</a><a data-lang="es" href="es/map.html" hreflang="es" lang="es">Español</a></div>
+</div>
+<main id="main">
+<section aria-labelledby="map-title" class="rmap" data-theme="dark">
+<div class="rmap-head">
+<h1 id="map-title">Laluna from the air</h1>
+<p>Sixteen cottages on a green hillside, the restaurant and bar on the sand, the spa and yoga pavilion among the trees. Tap a place to look inside.</p>
+<button class="tour-open" data-tour-open type="button">Start the tour</button>
+</div>
+<div class="rmap-stage" tabindex="-1">
+<div class="rmap-plane">
+<img alt="Aerial view of Laluna: cottages on the hillside, the main house, pool and restaurant on the beach, and the yoga pavilion at the right end of the bay" height="1098" src="assets/img/laluna-aerial-map-hd.jpg" srcset="assets/img/w/laluna-aerial-map-hd-480.webp 480w, assets/img/w/laluna-aerial-map-hd-800.webp 800w, assets/img/w/laluna-aerial-map-hd-1200.webp 1200w, assets/img/w/laluna-aerial-map-hd-2700.webp 2700w" sizes="(max-width:860px) 190vw, 92vw" width="1800"/>
+<!-- positions are percentages of the photo, read from the hotel’s own property map -->
+<button class="pin" data-place="suites" style="--x:28%;--y:21%" type="button"><span>Cottage Suites</span></button>
+<button class="pin" data-place="deluxe" style="--x:44.6%;--y:34.5%" type="button"><span>Deluxe Cottages</span></button>
+<button class="pin" data-place="beach-cottage" style="--x:17%;--y:61%" type="button"><span>Beach Cottage Deluxe</span></button>
+<button class="pin" data-place="reception" style="--x:40.5%;--y:59.5%" type="button"><span>Reception</span></button>
+<button class="pin" data-place="bar" style="--x:32.5%;--y:66.5%" type="button"><span>Sunset Bar &amp; Lounge</span></button>
+<button class="pin" data-place="pool" style="--x:42.6%;--y:72.5%" type="button"><span>Pool</span></button>
+<button class="pin" data-place="restaurant" style="--x:51.5%;--y:65%" type="button"><span>Restaurant</span></button>
+<button class="pin" data-place="gym" style="--x:66%;--y:61%" type="button"><span>Gym</span></button>
+<button class="pin" data-place="spa" style="--x:89%;--y:44%" type="button"><span>Asian spa</span></button>
+<button class="pin" data-place="yoga" style="--x:90.5%;--y:70%" type="button"><span>Yoga pavilion</span></button>
+<button class="pin" data-place="beach" style="--x:53%;--y:82%" type="button"><span>Beach &amp; water sports</span></button>
+</div>
+</div>
+
+<div class="rmap-legend">
+<p class="small">All places</p>
+<ul>
+<li><button data-place="suites" type="button">Cottage Suites</button></li>
+<li><button data-place="deluxe" type="button">Deluxe Cottages</button></li>
+<li><button data-place="beach-cottage" type="button">Beach Cottage Deluxe</button></li>
+<li><button data-place="reception" type="button">Reception</button></li>
+<li><button data-place="bar" type="button">Sunset Bar &amp; Lounge</button></li>
+<li><button data-place="pool" type="button">Pool</button></li>
+<li><button data-place="restaurant" type="button">Restaurant</button></li>
+<li><button data-place="gym" type="button">Gym</button></li>
+<li><button data-place="spa" type="button">Asian spa</button></li>
+<li><button data-place="yoga" type="button">Yoga pavilion</button></li>
+<li><button data-place="beach" type="button">Beach &amp; water sports</button></li>
+</ul>
+<p class="fine">Not in this photo: the Monkey Bar and the Art Studio at the far end of the beach, Sunset Point on the promontory, and the villas of Laluna Estate next door.</p>
+</div>
+<aside aria-labelledby="place-title" aria-modal="false" class="place" hidden="" id="place" role="dialog">
+<button aria-label="Close" class="place-close round" type="button"><svg aria-hidden="true" viewbox="0 0 16 16"><path d="M3 3l10 10M13 3 3 13" stroke="currentColor" stroke-width="1.4"></path></svg></button>
+<img alt="Cottage Suite veranda with curtains open to the sea" class="place-img" src="assets/img/w/grenada-hotels-cottage-suite-1400.webp"/>
+<div class="place-body">
+<h2 id="place-title"></h2>
+<p class="place-text"></p>
+<dl class="facts place-facts"></dl>
+<div class="links">
+<a class="pill fill place-link" href="#"></a>
+<button class="pill place-next" type="button">Next place</button>
+</div>
+</div>
+</aside>
+</section>
+<script id="places" type="application/json">
+{
+  "suites": {"title": "Cottage Suites", "img": "assets/img/w/grenada-hotels-cottage-suite-1400.webp", "alt": "Cottage Suite veranda with curtains open to the sea",
+    "text": "Up on the hillside with the widest views: semi-detached Balinese-style cottages, each with a private veranda and plunge pool, 60 steps from the beach.",
+    "facts": [["From", "US$450 a night"], ["Guests", "Up to 2"]], "link": ["stay.html#cottage-suite", "See the Cottage Suite"]},
+  "deluxe": {"title": "Deluxe Cottages", "img": "assets/img/w/boutique-hotels-grenada-1920.webp", "alt": "A free-standing Deluxe Cottage among tropical plants",
+    "text": "Free-standing cottages just above the beach, with an ocean or a garden view and a private plunge pool. Only 30 steps to the sand.",
+    "facts": [["From", "US$530 a night"], ["Guests", "Up to 2"]], "link": ["stay.html#deluxe-cottage", "See the Deluxe Cottage"]},
+  "beach-cottage": {"title": "Beach Cottage Deluxe", "img": "assets/img/w/best-resorts-caribbean-1920.webp", "alt": "The Beach Cottage Deluxe opening onto the lawn and the sea",
+    "text": "The only cottage on the sand and Laluna’s most private: open the veranda, pass your plunge pool and walk into the Caribbean Sea.",
+    "facts": [["From", "US$655 a night"], ["Guests", "Up to 2"]], "link": ["stay.html#beach-cottage", "See the Beach Cottage"]},
+  "reception": {"title": "Reception", "img": "assets/img/w/romantic-caribbean-resorts-laluna-pool-1024.webp", "alt": "The main house and pool lit up in the evening",
+    "text": "The main house, where you arrive and where the concierge arranges trips around the island.",
+    "facts": [["Open", "7 am – 11 pm"], ["Check-in", "After 3 pm"], ["Check-out", "Before 11 am"]], "link": ["experience.html#concierge", "Trips with the concierge"]},
+  "bar": {"title": "Sunset Bar & Lounge", "img": "assets/img/w/laluna-sunset-bar-and-lounge-1920.webp", "alt": "Balinese daybeds at the Sunset Bar & Lounge facing the sunset",
+    "text": "Balinese daybeds by the pool, rum punch and Italian wines from small vineyards, facing the sunset over the Caribbean Sea.",
+    "facts": [["Happy hour", "Every day, 5 – 7 pm"]], "link": ["indulge.html#bar", "The bar"]},
+  "pool": {"title": "The pool", "img": "assets/img/w/small-luxury-resort-caribbean-pool-1920.webp", "alt": "The pool and thatched restaurant at night",
+    "text": "Between the bar and the restaurant, a few steps from the sand. Every cottage also has its own plunge pool.",
+    "facts": [], "link": ["stay.html#every-cottage", "In every cottage"]},
+  "restaurant": {"title": "Restaurant", "img": "assets/img/w/Grenada-restaurants-on-the-beach-1800.webp", "alt": "A table laid on the beach under palm trees",
+    "text": "Italian cooking from Calabria with a Caribbean twist, under a thatched roof that opens onto the beach. Thirty-six seats, by candlelight.",
+    "facts": [["Breakfast & lunch", "7:30 am – 6 pm"], ["Dinner", "6 – 9:30 pm"]], "link": ["indulge.html#restaurant", "The restaurant"]},
+  "gym": {"title": "Gym", "img": "assets/img/w/laluna-new-gym-1920.webp", "alt": "The gym with Technogym machines and windows onto the garden",
+    "text": "Italian-designed Technogym equipment, air conditioning or ceiling fans, and views of the beach and organic garden.",
+    "facts": [], "link": ["rejuvenate.html#gym", "The gym"]},
+  "spa": {"title": "Asian spa", "img": "assets/img/w/Casey-spa-pond-1024.webp", "alt": "Carved Balinese doors of the spa behind a lily pond",
+    "text": "Hidden among the trees: Balinese therapists, a four-handed Indonesian massage, a Tatami room, a Vichy rain shower and ginger tea in the tranquility pavilion.",
+    "facts": [["Open", "Tue – Sun, 9 am – 6 pm"]], "link": ["rejuvenate.html#menu", "The spa menu"]},
+  "yoga": {"title": "Yoga pavilion", "img": "assets/img/w/caribbean-yoga-retreat-1920.webp", "alt": "Guests holding yoga poses in the pavilion, silhouetted against the sea",
+    "text": "On the beach at the end of the bay, among the gardens. Classes every day in several styles, including Pilates.",
+    "facts": [["Hotel guests", "Complimentary"]], "link": ["rejuvenate.html#yoga", "Yoga classes"]},
+  "beach": {"title": "Beach & water sports", "img": "assets/img/w/caribbean-watersports-800.webp", "alt": "A Hobie Cat with a striped sail on the beach",
+    "text": "Portici Bay, usually quiet and secluded. Kayaks, paddle boards, snorkelling gear and a Hobie Cat are free to use.",
+    "facts": [["Water sports", "Complimentary"]], "link": ["experience.html#at-laluna", "Things to do"]}
+}
+</script>
+<section aria-labelledby="reserve-title" class="reserve" data-theme="dark" id="reserve">
+<div class="wrap">
+<h2 id="reserve-title">Come and see for yourself.</h2>
+<p class="sub">Book direct for our best rates: sixteen cottages and three villas on a quiet bay in Grenada. Prefer to talk it through? Call, write or send us a WhatsApp.</p>
+<form class="booking" novalidate="">
+<label>Arrival<input name="arrive" required="" type="date"/></label>
+<label>Departure<input name="depart" required="" type="date"/></label>
+<label>Guests
+        <select name="adult"><option value="1">1 adult</option><option selected="" value="2">2 adults</option><option value="3">3 adults</option><option value="4">4 adults</option></select>
+</label>
+<button type="submit">Check availability</button>
+</form>
+<p aria-live="polite" class="booking-msg"></p>
+<a class="offer-chip" href="specials.html"><b>Offer</b>Laluna Chillout: from US$645 a night for two, all meals included</a>
+<p class="aside">Children under 12 are welcome in the villas. <a href="contact.html">Contact us</a> or read the <a href="faq.html">FAQ</a>.</p>
+</div>
+<footer class="site-foot">
+<div class="foot-brand">
+<svg aria-hidden="true"><use href="#logo"></use></svg>
+<div>
+<p>Laluna Boutique Hotel &amp; Villas<br/>Morne Rouge, P.O. Box 1500<br/>St. George’s, Grenada, West Indies</p>
+<div class="award"><img alt="Tripadvisor Travelers’ Choice 2025" loading="lazy" src="assets/img/Tripadvisor-2025-travelers-choice-award-copy.png"/><span>Travelers’ Choice 2025<br/>Member of Design Hotels</span></div>
+</div>
+</div>
+<div>
+<h3>The hotel</h3>
+<ul>
+<li><a href="stay.html">Rooms</a></li>
+<li><a href="indulge.html">Food &amp; Drink</a></li>
+<li><a href="rejuvenate.html">Spa &amp; Yoga</a></li>
+<li><a href="celebrate.html">Celebrate</a></li>
+<li><a href="experience.html">Experiences</a></li>
+<li><a href="villas-to-own.html">Villas to own</a></li>
+</ul>
+</div>
+<div>
+<h3>Plan your stay</h3>
+<ul>
+<li><a href="map.html">Map &amp; virtual tour</a></li>
+<li><a href="specials.html">Special offers</a></li>
+<li><a href="grenada.html">About Grenada</a></li>
+<li><a href="faq.html">FAQ</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a href="grenada.html#story">About Laluna</a></li>
+<li><a href="journal.html">Journal</a></li>
+<li><a href="press.html">Press</a></li>
+</ul>
+</div>
+<div>
+<h3>Talk to us</h3>
+<ul>
+<li><a href="tel:+14734390001">+1 473 439 0001</a></li>
+<li><a href="https://wa.me/14734150083">WhatsApp +1 473 415 0083</a></li>
+<li><a href="mailto:info@laluna.com">info@laluna.com</a></li>
+<li><a href="https://www.instagram.com/lalunagrenada/">Instagram</a></li>
+<li><a href="https://www.facebook.com/LalunaResort/">Facebook</a></li>
+<li><a href="https://twitter.com/lalunagrenada">Twitter</a></li>
+<li><a href="journal.html#journal-t">Newsletter</a></li>
+</ul>
+</div>
+</footer>
+<div class="legal"><span>© Laluna Boutique Hotel &amp; Villas. Celebrating 25 years.</span><span><a href="privacy.html">Privacy</a> · <a href="policy.html">Booking policy</a> · <a href="sitemap.html">Sitemap</a> · Design concept, not the live site</span></div>
+</section>
+</main>
+<div aria-hidden="true" aria-label="Laluna virtual tour" aria-modal="true" class="tour" id="tour" role="dialog"><div class="tour-top"><b>Laluna virtual tour</b><button class="tour-close" type="button">Close</button></div><div class="tour-stage"><img alt="" class="tour-ph" src="assets/img/w/laluna-aerial-map-hd-2700.webp"/><canvas aria-hidden="true" class="tour-pano"></canvas><button class="tour-360" type="button">360°</button><button aria-label="Previous photo" class="tour-arr l" type="button"><svg aria-hidden="true" viewBox="0 0 20 12"><path d="M19 6H1M6 1 1 6l5 5"/></svg></button><button aria-label="Next photo" class="tour-arr r" type="button"><svg aria-hidden="true" viewBox="0 0 20 12"><path d="M1 6h18M14 1l5 5-5 5"/></svg></button><div class="tour-cap"><h2></h2><div aria-hidden="true" class="tour-count"></div></div></div><div class="tour-side"><div class="tour-map"><img alt="Aerial map of the hotel with numbered stops" src="assets/img/laluna-aerial-map-hd.jpg" srcset="assets/img/w/laluna-aerial-map-hd-480.webp 480w, assets/img/w/laluna-aerial-map-hd-800.webp 800w, assets/img/w/laluna-aerial-map-hd-1200.webp 1200w, assets/img/w/laluna-aerial-map-hd-2700.webp 2700w" sizes="(max-width:860px) 100vw, 50vw"/></div><p class="tour-mapnote">Dashed stops are just beyond the edge of the photo.</p><div aria-live="polite" class="tour-info"></div><ul class="tour-zones"></ul></div></div>
+<script id="tour-data" type="application/json">{
+ "entryVideo": null,
+ "zones": [
+  {
+   "id": "suites",
+   "title": "Cottage Suites",
+   "x": 28.0,
+   "y": 21.0,
+   "href": "stay.html#cottage-suite",
+   "cta": "See the Cottage Suite",
+   "text": "Up on the hillside with the widest views: semi-detached Balinese-style cottages, each with a private veranda and plunge pool, 60 steps from the beach.",
+   "photos": [
+    {
+     "src": "assets/img/w/grenada-hotels-cottage-suite-1400.webp",
+     "alt": "Cottage Suites"
+    },
+    {
+     "src": "assets/img/w/grenada-hotels-bedroom-1600.webp",
+     "alt": "Cottage Suites"
+    },
+    {
+     "src": "assets/img/w/laluna-grenada-cottage-suite-bathroom-1600.webp",
+     "alt": "Cottage Suites"
+    },
+    {
+     "src": "assets/img/w/laluna-cottage-veranda-with-plunge-pool-1920.webp",
+     "alt": "Cottage Suites"
+    }
+   ],
+   "pano": null
+  },
+  {
+   "id": "deluxe",
+   "title": "Deluxe Cottages",
+   "x": 44.6,
+   "y": 34.5,
+   "href": "stay.html#deluxe-cottage",
+   "cta": "See the Deluxe Cottage",
+   "text": "Free-standing cottages just above the beach, with an ocean or a garden view and a private plunge pool. Only 30 steps to the sand.",
+   "photos": [
+    {
+     "src": "assets/img/w/boutique-hotels-grenada-1920.webp",
+     "alt": "Deluxe Cottages"
+    },
+    {
+     "src": "assets/img/w/boutique-hotels-grenada-bedroom-1920.webp",
+     "alt": "Deluxe Cottages"
+    },
+    {
+     "src": "assets/img/w/boutique-hotels-grenada-bathroom-1920.webp",
+     "alt": "Deluxe Cottages"
+    },
+    {
+     "src": "assets/img/w/boutique-hotels-grenada-veranda-view-1920.webp",
+     "alt": "Deluxe Cottages"
+    }
+   ],
+   "pano": null
+  },
+  {
+   "id": "beach-cottage",
+   "title": "Beach Cottage Deluxe",
+   "x": 17.0,
+   "y": 61.0,
+   "href": "stay.html#beach-cottage",
+   "cta": "See the Beach Cottage",
+   "text": "The only cottage on the sand and Laluna’s most private: open the veranda, pass your plunge pool and walk into the Caribbean Sea.",
+   "photos": [
+    {
+     "src": "assets/img/w/best-resorts-caribbean-1920.webp",
+     "alt": "Beach Cottage Deluxe"
+    },
+    {
+     "src": "assets/img/w/best-caribbean-vacation-for-couples-bed-1920.webp",
+     "alt": "Beach Cottage Deluxe"
+    },
+    {
+     "src": "assets/img/w/best-caribbean-vacation-for-couples-plunge-pool-1920.webp",
+     "alt": "Beach Cottage Deluxe"
+    },
+    {
+     "src": "assets/img/w/best-resorts-caribbean-secluded-beach-1400.webp",
+     "alt": "Beach Cottage Deluxe"
+    }
+   ],
+   "pano": null
+  },
+  {
+   "id": "reception",
+   "title": "Reception",
+   "x": 40.5,
+   "y": 59.5,
+   "href": "experience.html#concierge",
+   "cta": "Trips with the concierge",
+   "text": "The main house, where you arrive and where the concierge arranges trips around the island.",
+   "photos": [
+    {
+     "src": "assets/img/w/romantic-caribbean-resorts-laluna-pool-1024.webp",
+     "alt": "Reception"
+    },
+    {
+     "src": "assets/img/w/romantic-caribbean-resorts-property-view-1024.webp",
+     "alt": "Reception"
+    }
+   ],
+   "pano": null
+  },
+  {
+   "id": "bar",
+   "title": "Sunset Bar & Lounge",
+   "x": 32.5,
+   "y": 66.5,
+   "href": "indulge.html#bar",
+   "cta": "The bar",
+   "text": "Balinese daybeds by the pool, rum punch and Italian wines from small vineyards, facing the sunset over the Caribbean Sea.",
+   "photos": [
+    {
+     "src": "assets/img/w/laluna-sunset-bar-and-lounge-1920.webp",
+     "alt": "Sunset Bar & Lounge"
+    },
+    {
+     "src": "assets/img/w/lal-48-1600.webp",
+     "alt": "Sunset Bar & Lounge"
+    },
+    {
+     "src": "assets/img/w/lal-45-1600.webp",
+     "alt": "Sunset Bar & Lounge"
+    },
+    {
+     "src": "assets/img/w/monkey-bar-scaled-1920.webp",
+     "alt": "Sunset Bar & Lounge"
+    }
+   ],
+   "pano": null
+  },
+  {
+   "id": "pool",
+   "title": "The pool",
+   "x": 42.6,
+   "y": 72.5,
+   "href": "stay.html#every-cottage",
+   "cta": "In every cottage",
+   "text": "Between the bar and the restaurant, a few steps from the sand. Every cottage also has its own plunge pool.",
+   "photos": [
+    {
+     "src": "assets/img/w/small-luxury-resort-caribbean-pool-1920.webp",
+     "alt": "The pool"
+    },
+    {
+     "src": "assets/img/w/romantic-caribbean-resorts-laluna-pool-1024.webp",
+     "alt": "The pool"
+    },
+    {
+     "src": "assets/img/w/lal-48-1600.webp",
+     "alt": "The pool"
+    }
+   ],
+   "pano": null
+  },
+  {
+   "id": "restaurant",
+   "title": "Restaurant",
+   "x": 51.5,
+   "y": 65.0,
+   "href": "indulge.html#restaurant",
+   "cta": "The restaurant",
+   "text": "Italian cooking from Calabria with a Caribbean twist, under a thatched roof that opens onto the beach. Thirty-six seats, by candlelight.",
+   "photos": [
+    {
+     "src": "assets/img/w/Grenada-restaurants-on-the-beach-1800.webp",
+     "alt": "Restaurant"
+    },
+    {
+     "src": "assets/img/w/laluna-sunset-dining-900.webp",
+     "alt": "Restaurant"
+    },
+    {
+     "src": "assets/img/w/lal-59-1345.webp",
+     "alt": "Restaurant"
+    },
+    {
+     "src": "assets/img/w/Laluna-restaurant-beach-dining-900.webp",
+     "alt": "Restaurant"
+    }
+   ],
+   "pano": null
+  },
+  {
+   "id": "gym",
+   "title": "Gym",
+   "x": 66.0,
+   "y": 61.0,
+   "href": "rejuvenate.html#gym",
+   "cta": "The gym",
+   "text": "Italian-designed Technogym equipment, air conditioning or ceiling fans, and views of the beach and organic garden.",
+   "photos": [
+    {
+     "src": "assets/img/w/laluna-new-gym-1920.webp",
+     "alt": "Gym"
+    },
+    {
+     "src": "assets/img/w/lal-62-800.webp",
+     "alt": "Gym"
+    },
+    {
+     "src": "assets/img/w/lal-22-1600.webp",
+     "alt": "Gym"
+    }
+   ],
+   "pano": null
+  },
+  {
+   "id": "spa",
+   "title": "Asian spa",
+   "x": 89.0,
+   "y": 44.0,
+   "href": "rejuvenate.html#menu",
+   "cta": "The spa menu",
+   "text": "Hidden among the trees: Balinese therapists, a four-handed Indonesian massage, a Tatami room, a Vichy rain shower and ginger tea in the tranquility pavilion.",
+   "photos": [
+    {
+     "src": "assets/img/w/Casey-spa-pond-1024.webp",
+     "alt": "Asian spa"
+    },
+    {
+     "src": "assets/img/w/Laluna-asian-spa-massage-1-scaled-1920.webp",
+     "alt": "Asian spa"
+    },
+    {
+     "src": "assets/img/w/lal-30-1600.webp",
+     "alt": "Asian spa"
+    },
+    {
+     "src": "assets/img/w/lal-28-1600.webp",
+     "alt": "Asian spa"
+    }
+   ],
+   "pano": null
+  },
+  {
+   "id": "yoga",
+   "title": "Yoga pavilion",
+   "x": 90.5,
+   "y": 70.0,
+   "href": "rejuvenate.html#yoga",
+   "cta": "Yoga classes",
+   "text": "On the beach at the end of the bay, among the gardens. Classes every day in several styles, including Pilates.",
+   "photos": [
+    {
+     "src": "assets/img/w/caribbean-yoga-retreat-1920.webp",
+     "alt": "Yoga pavilion"
+    },
+    {
+     "src": "assets/img/w/lal-33-1600.webp",
+     "alt": "Yoga pavilion"
+    },
+    {
+     "src": "assets/img/w/lal-55-800.webp",
+     "alt": "Yoga pavilion"
+    },
+    {
+     "src": "assets/img/w/lal-35-1600.webp",
+     "alt": "Yoga pavilion"
+    }
+   ],
+   "pano": null
+  },
+  {
+   "id": "beach",
+   "title": "Beach & water sports",
+   "x": 53.0,
+   "y": 82.0,
+   "href": "experience.html#at-laluna",
+   "cta": "Things to do",
+   "text": "Portici Bay, usually quiet and secluded. Kayaks, paddle boards, snorkelling gear and a Hobie Cat are free to use.",
+   "photos": [
+    {
+     "src": "assets/img/w/caribbean-watersports-800.webp",
+     "alt": "Beach & water sports"
+    },
+    {
+     "src": "assets/img/w/best-resorts-caribbean-secluded-beach-1400.webp",
+     "alt": "Beach & water sports"
+    },
+    {
+     "src": "assets/img/w/romantic-caribbean-resorts-palm-beach-1024.webp",
+     "alt": "Beach & water sports"
+    },
+    {
+     "src": "assets/img/w/lal-61-1024.webp",
+     "alt": "Beach & water sports"
+    }
+   ],
+   "pano": null
+  },
+  {
+   "id": "villas",
+   "title": "Villas",
+   "x": 5,
+   "y": 38,
+   "edge": true,
+   "href": "stay.html#villas",
+   "cta": "See the villas",
+   "text": "Three villas with their own pool and kitchen, next door and just beyond the edge of this photo.",
+   "photos": [
+    {
+     "src": "assets/img/w/luxury-caribbean-villas-pool-view-1920.webp",
+     "alt": "Villas"
+    },
+    {
+     "src": "assets/img/w/grenada-villas-pool-deck-1920.webp",
+     "alt": "Villas"
+    },
+    {
+     "src": "assets/img/w/grenada-villas-master-bedroom-1920.webp",
+     "alt": "Villas"
+    },
+    {
+     "src": "assets/img/w/laluna-villa2-kitchen-1920.webp",
+     "alt": "Villas"
+    }
+   ],
+   "pano": null
+  },
+  {
+   "id": "art",
+   "title": "Art project",
+   "x": 96,
+   "y": 90,
+   "edge": true,
+   "href": "art-project.html",
+   "cta": "See the art project",
+   "text": "The art studio and gallery at the far end of the beach, just beyond the edge of this photo.",
+   "photos": [
+    {
+     "src": "assets/img/w/Art-Project-Grenada-300.webp",
+     "alt": "Art project"
+    }
+   ],
+   "pano": null
+  }
+ ]
+}</script>
+
+<svg aria-hidden="true" class="phase" viewbox="0 0 30 30">
+<defs><clippath id="disc"><circle cx="15" cy="15" r="13"></circle></clippath></defs>
+<circle cx="15" cy="15" fill="#F0E6C8" r="13"></circle>
+<circle clip-path="url(#disc)" cx="15" cy="15" fill="#063479" id="phaseShadow" r="13"></circle>
+<circle cx="15" cy="15" fill="none" r="13.5" stroke="#063479" stroke-opacity=".35"></circle>
+</svg>
+<script src="assets/js/i18n.js?v=287b4ed6"></script>
+<script src="assets/js/tour.js?v=t4"></script>
+<script src="assets/js/site.js?v=m6"></script>
+</body>
+</html>
