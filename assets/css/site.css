@@ -525,7 +525,7 @@ p{max-width:62ch}
 .lang-mini a{text-decoration:none;padding:6px 7px;border-radius:999px;opacity:.75}
 .lang-mini a:hover{opacity:1}
 .lang-mini a[aria-current]{opacity:1;border:1px solid currentColor}
-.menu-panel .lang{display:flex;gap:10px;margin-top:34px;padding-top:24px;border-top:1px solid rgba(240,230,200,.2)}
+.menu-panel .lang{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px;padding-top:24px;border-top:1px solid rgba(240,230,200,.2)}
 .menu-panel .lang a{text-decoration:none;padding:10px 18px;border-radius:999px;border:1px solid rgba(240,230,200,.35);font-size:16px}
 .menu-panel .lang a[aria-current]{background:var(--moon);color:var(--ink);border-color:var(--moon)}
 @media (max-width:1100px){.lang-mini{display:none}}
@@ -936,3 +936,6 @@ body.inner:not(.jade) .section{padding-block:clamp(56px,7vw,100px)}
   .locator .low span{top:50%;right:20px}
   .breath img[src*="beach-toast"]{object-position:10% 50%!important}
 }
+
+/* translated forms: long options never push the page wider */
+form label,form .field,form fieldset{min-width:0}form select,form input,form textarea{max-width:100%;min-width:0}

@@ -364,7 +364,7 @@
   const T = window.LALUNA_T, B = T.bk;
   const $ = s => document.querySelector(s);
   const iso = d => d.toISOString().slice(0, 10);
-  const fmt = n => 'US$' + Math.round(n).toLocaleString(T.locale);
+  const fmt = n => 'US$' + Math.round(n).toLocaleString(T.locale, { useGrouping: 'always' });
   const q = new URLSearchParams(location.search);
   const arr = form.arrive, dep = form.depart;
   const today = new Date(); arr.min = iso(today);

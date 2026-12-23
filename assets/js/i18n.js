@@ -1,4 +1,4 @@
-/* Strings that the scripts write into the page, in the three site languages. */
+/* Strings that the scripts write into the page, in the four site languages. */
 window.LALUNA_T = (() => {
   const S = {
     en: {
@@ -34,6 +34,23 @@ window.LALUNA_T = (() => {
       fullTonight: 'Stanotte', fullTomorrow: 'Domani',
       inDays: n => `tra ${n} giorni`,
       locale: 'it-IT', hour12: false
+    },
+    fr: {
+      menu: 'Menu', close: 'Fermer',
+      bk: { sRoom: 'Chambre', sDates: 'Dates', sNights: n => n + (n === 1 ? ' nuit' : ' nuits'), sGuests: 'Voyageurs', sAcc: 'Hébergement, à partir de', sMeals: 'Repas', sTax: 'Taxes et service', sTotal: 'Total estimé, à partir de',
+      pickRoom: 'Choisissez une chambre pour voir une estimation', pickDates: 'Choisissez vos dates', tooMany: m => `Cette chambre accueille jusqu’à ${m} personnes.`, kids: 'Les cottages accueillent les voyageurs à partir de 12 ans. Les familles avec des enfants plus jeunes sont les bienvenues dans les villas.',
+      guests: (a, c) => a + (a === 1 ? ' adulte' : ' adultes') + (c ? ', ' + c + (c === 1 ? ' enfant' : ' enfants') : ''), undecided: 'Pas encore décidé', est: 'Estimation indicative d’après les tarifs publiés, avant variations saisonnières. L’hôtel confirme le tarif définitif.',
+      subject: 'Demande de réservation', labels: { room: 'Chambre', arrive: 'Arrivée', depart: 'Départ', guests: 'Voyageurs', meal: 'Formule repas', occasion: 'Occasion spéciale', name: 'Nom', email: 'E-mail', phone: 'Téléphone', message: 'Message' }, hello: 'Bonjour Laluna,', please: 'je souhaite des informations sur le séjour suivant :' },
+      chooseDates: 'Choisissez vos dates d’arrivée et de départ.',
+      depAfter: 'Le départ doit être après l’arrivée.',
+      opening: 'Ouverture de la page de réservation…',
+      mailOpen: 'Votre messagerie devrait s’ouvrir avec le message prêt à envoyer. Sinon, écrivez à ',
+      enquiry: 'Demande', from: ' de ',
+      phases: ['Nouvelle lune', 'Premier croissant', 'Premier quartier', 'Gibbeuse croissante', 'Pleine lune', 'Gibbeuse décroissante', 'Dernier quartier', 'Dernier croissant'],
+      moonLine: (name, pct) => `Laluna veut dire la lune. Ce soir sur la baie de Portici : ${name.toLowerCase()}, éclairée à ${pct} %.`,
+      fullTonight: 'Ce soir', fullTomorrow: 'Demain',
+      inDays: n => `dans ${n} jours`,
+      locale: 'fr-FR', hour12: false
     },
     es: {
       menu: 'Menú', close: 'Cerrar',

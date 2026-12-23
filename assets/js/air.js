@@ -4,7 +4,8 @@
 'use strict';
 var root=document.getElementById('air');if(!root)return;
 var $=function(s){return root.querySelector(s)},cv=$('.air-scene'),pc=$('.air-photo'),still=$('.air-still'),ghost=$('.air-ghost');
-var Z=JSON.parse(document.getElementById('air-places').textContent),B='assets/tour3d/';
+var Z=JSON.parse(document.getElementById('air-places').textContent),ROOT=new URL('../../',document.currentScript.src).href,B=ROOT+'assets/tour3d/',
+    WORDS={en:[' of ','Next: ','Photograph: ','Stop the tour','Take the tour'],it:[' di ','Poi: ','Fotografia: ','Ferma il tour','Inizia il tour'],es:[' de ','Siguiente: ','Fotografía: ','Parar el tour','Empezar el tour'],fr:[' sur ','Ensuite\u00a0: ','Photographie\u00a0: ','Arrêter la visite','Lancer la visite']},W=WORDS[document.documentElement.lang]||WORDS.en;
 var calm=matchMedia('(prefers-reduced-motion:reduce)').matches,small=Math.min(innerWidth,innerHeight)<620||(navigator.deviceMemory||8)<4;
 var gl=null,pg=null;
 try{gl=cv.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'high-performance'});pg=pc.getContext('webgl2',{antialias:false,alpha:false})}catch(e){}
@@ -138,11 +139,11 @@ function draw(){
 /* pins follow the relief */
 var pins=[];
 function place(){var sc=scenes.near;if(!sc||!sc.M)return;var W=root.clientWidth,H=$('.air-stage').clientHeight;pins.forEach(function(p){var w=p.w,M=sc.M,c=M[3]*w[0]+M[7]*w[1]+M[11]*w[2]+M[15],x=(M[0]*w[0]+M[4]*w[1]+M[8]*w[2]+M[12])/c,y=(M[1]*w[0]+M[5]*w[1]+M[9]*w[2]+M[13])/c;
-  p.el.style.transform='translate('+((x*.5+.5)*W).toFixed(1)+'px,'+((.5-y*.5)*H).toFixed(1)+'px) translate(-50%,-100%)';p.el.classList.toggle('off',x<-.97||x>.97||y<(W<H&&!root.classList.contains('moved')?-1+560/H:-.95)||y>1-250/H)})}
+  p.el.style.transform='translate('+((x*.5+.5)*W).toFixed(1)+'px,'+((.5-y*.5)*H).toFixed(1)+'px) translate(-50%,-100%)';if(!p.hw)p.hw=p.el.offsetWidth/2;var sx=(x*.5+.5)*W,dx=clamp(sx,p.hw+8,W-p.hw-8)-sx;p.el.firstChild.style.transform=Math.abs(dx)>.5&&Math.abs(dx)<p.hw-8?'translateX('+dx.toFixed(1)+'px)':'';p.el.classList.toggle('off',x<-.97||x>.97||y<(W<H&&!root.classList.contains('moved')?-1+560/H:-.95)||y>1-250/H)})}
 
 /* ---------- photographs ---------- */
 var pp,photo=null,pcache={},pan={x:0,tx:0},ptime=0;
-function getPhoto(n){return pcache[n]||(pcache[n]=Promise.all([image('assets/img/w/'+n+'.webp'),image(B+'p/'+n+'.webp')]).then(function(r){return{C:tex(pg,r[0],0,1),D:tex(pg,r[1])}}))}
+function getPhoto(n){return pcache[n]||(pcache[n]=Promise.all([image(ROOT+'assets/img/w/'+n+'.webp'),image(B+'p/'+n+'.webp')]).then(function(r){return{C:tex(pg,r[0],0,1),D:tex(pg,r[1])}}))}
 function drawPhoto(){if(!photo)return;var u=pp.u;pg.viewport(0,0,pc.width,pc.height);pg.useProgram(pp.p);[photo.C,photo.D].forEach(function(t,i){pg.activeTexture(pg.TEXTURE0+i);pg.bindTexture(pg.TEXTURE_2D,t.t)});
   var a=calm?0:ptime*.32;pg.uniform1i(u.C,0);pg.uniform1i(u.D,1);pg.uniform2f(u.sz,pc.width,pc.height);pg.uniform2f(u.im,photo.C.w,photo.C.h);
   pg.uniform2f(u.sh,(calm?0:.011*Math.sin(a))+hov.x*-.016,(calm?0:.006*Math.cos(a*.8))+hov.y*-.012);pg.uniform2f(u.pan,clamp(pan.x,-1,1),0);pg.uniform1f(u.zoom,1.07+(calm?0:.03*(1-Math.exp(-ptime*.12))));pg.drawArrays(pg.TRIANGLES,0,3)}
@@ -178,10 +179,10 @@ function back(){clearTimeout(timer);stopTour();if(mode!=='place')return;var i=cu
 function next(){open((cur+1)%Z.length,touring)}
 function prev(){open((cur+Z.length-1)%Z.length)}
 function show(k){var z=Z[cur];shot=(k+z.photos.length)%z.photos.length;getPhoto(z.photos[shot]).then(function(p){ghost.width=pc.width;ghost.height=pc.height;drawPhoto();ghost.getContext('2d').drawImage(pc,0,0);ghost.classList.remove('gone');void ghost.offsetWidth;ghost.classList.add('gone');photo=p;ptime=0;pan.x=pan.tx=0;drawPhoto();dots();go()})}
-function dots(){var z=Z[cur];$('.air-shots').hidden=z.photos.length<2;$('.air-shots span').textContent=(shot+1)+' of '+z.photos.length}
-function fill(z){$('.air-card h2').textContent=z.title;$('.air-card p').textContent=z.text;var a=$('.air-card a');a.href=z.href;a.textContent=z.cta;$('.air-next').textContent='Next: '+Z[(cur+1)%Z.length].title;pc.setAttribute('aria-label','Photograph: '+z.title);dots()}
-function startTour(){if(mode==='opening')return;touring=true;root.classList.add('touring');$('.air-play').textContent='Stop the tour';if(mode==='place')next();else open(0,true)}
-function stopTour(){touring=false;clearTimeout(timer);root.classList.remove('touring');$('.air-play').textContent='Take the tour'}
+function dots(){var z=Z[cur];$('.air-shots').hidden=z.photos.length<2;$('.air-shots span').textContent=(shot+1)+W[0]+z.photos.length}
+function fill(z){$('.air-card h2').textContent=z.title;$('.air-card p').textContent=z.text;var a=$('.air-card a');a.href=z.href;a.textContent=z.cta;$('.air-next').textContent=W[1]+Z[(cur+1)%Z.length].title;pc.setAttribute('aria-label',W[2]+z.title);dots()}
+function startTour(){if(mode==='opening')return;touring=true;root.classList.add('touring');$('.air-play').textContent=W[3];if(mode==='place')next();else open(0,true)}
+function stopTour(){touring=false;clearTimeout(timer);root.classList.remove('touring');$('.air-play').textContent=W[4]}
 function leaveIntro(){root.classList.add('moved')}
 
 /* ---------- hands ---------- */
