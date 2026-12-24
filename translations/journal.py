@@ -7,6 +7,7 @@ MON='January February March April May June July August September October Novembe
 TOPICS=[('trip','Plan your trip'),('hotel','News from Laluna'),('love','Weddings and romance'),('art','Art, nature and community'),('events','Festivals and holidays'),('well','Food, spa and yoga')]
 FRONT=['an-evening-for-the-ocean-oceanic-global-short-film-festival-at-laluna','laluna-turns-25','a-creative-journey']
 PHOTO=dict(trip='how-can-i-get-to-grenada',hotel='happy-new-year-the-wrap-up',love='caribbean-june-wedding',art='grenada-sculpture-garden',events='caribbean-festival')   # photo of each topic
+NONOTE={'chef-albert','the-albert-paul-laluna-chef-forever-scholarship'}   # stories without that note
 RECENT='2026-09'   # older stories carry a note: prices and times may have changed
 e=lambda s:html.escape(s)
 when=lambda a:MON[int(a['date'][5:7])-1]+' '+a['date'][:4]
@@ -52,7 +53,7 @@ def articles(BASE):
         t=re.sub(r'<title>.*?</title>',lambda _:f'<title>{e(T)} | Laluna Journal</title>',top,count=1)
         t=re.sub(r'<meta content="[^"]*" name="description"/>',lambda _:f'<meta content="{d(a["desc"])}" name="description"/>',t,count=1)
         t=t.replace('</head>',f'<link href="{u}" rel="canonical"/>'+hd+'<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False).replace('</','<\\/')+'</script></head>',1)
-        note='' if a['date'][:7]>=RECENT else f'<p class="aged">This story is from {when(a)}. Prices, offers, flights and opening times may have changed: see our <a href="../specials.html">current offers</a> or <a href="../contact.html">ask us</a>.</p>'
+        note='' if a['date'][:7]>=RECENT or a['slug'] in NONOTE else f'<p class="aged">This story is from {when(a)}. Prices, offers, flights and opening times may have changed: see our <a href="../specials.html">current offers</a> or <a href="../contact.html">ask us</a>.</p>'
         P=a['lead'];cl=' tall' if P['h']>P['w']*1.05 else (' small' if P['w']<900 else '')
         x=f'''<main id="main">
 <article class="article" data-theme="light">

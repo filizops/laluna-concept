@@ -6,7 +6,7 @@
 4. In `404.html` cambiare i percorsi `/nome-repo/` in `/`.
 5. Mettere `sitemap.xml` nella cartella principale e inviarla a Google Search Console.
 6. Impostare i rinvii 301 di `redirects.csv` (vecchio indirizzo, nuovo indirizzo).
-7. I vecchi articoli del blog sono in `journal/` (68, in inglese). 18 non sono stati portati (avvisi Covid, offerte scadute, un doppione, i due sullo chef): i loro indirizzi rimandano alla pagina più adatta.
+7. I vecchi articoli del blog sono in `journal/` (70, in inglese). 16 non sono stati portati (avvisi Covid, offerte scadute, un doppione): i loro indirizzi rimandano alla pagina più adatta.
 
 # Cambiare un testo
 
