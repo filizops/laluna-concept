@@ -8,6 +8,7 @@ BASE='https://filizops.github.io/%s/'%R.rstrip('/').rsplit('/',1)[1]   # change 
 LOC={'en':'en_GB','it':'it_IT','es':'es_ES','fr':'fr_FR'}
 T=json.load(open(H+'/texts.json'));NAMES={'en':'English','it':'Italiano','es':'Español','fr':'Français'}
 miss=set()
+import journal;journal.index()
 def fmt(v,l):
     v=re.sub(r'(?<=\d),(?=\d{3}\b)',{'it':'.','es':'.','fr':'\u202f'}[l],v)
     v=v.replace('EC$2.7169','EC$2,7169')
@@ -30,7 +31,7 @@ def tag(t,l):
     ok=dict.fromkeys(f'{k}={v}' for k,v in attrs(t))
     return ATTR.sub(lambda m:f'{m[1]}="{html.escape(tr(html.unescape(m[2]),l))}"' if f'{m[1]}={html.unescape(m[2])}' in ok else m[0],t)
 def url(t):
-    return re.sub(r'(?<=[\s"\',])assets/','../assets/',t) if '="' in t else t
+    return re.sub(r'(?<=[\s"\',])(assets|journal)/',r'../\1/',t) if '="' in t else t
 def switch(l,f):
     p=lambda x:f if x==l else ('' if l=='en' else '../')+('' if x=='en' else x+'/')+f
     A=lambda n:''.join(f'<a {"aria-current=%strue%s "%(chr(34),chr(34)) if x==l else ""}data-lang="{x}" href="{p(x)}" hreflang="{x}" lang="{x}">{n(x)}</a>' for x in NAMES)
@@ -68,4 +69,5 @@ for f in pages(R):
         o=o.replace('<html lang="en"',f'<html lang="{l}"',1)
         if l=='fr' and f=='map.html':o=o.replace('>Coucher du soleil</button>','>Couchant</button>')
         os.makedirs(R+l,exist_ok=True);open(f'{R}{l}/{f}','w').write(share(langs(o,l,f),l,f))
+journal.articles(BASE)
 print('left in English:',len(miss));[print(' -',m) for m in sorted(miss)]
