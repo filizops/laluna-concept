@@ -4,7 +4,7 @@ import sys,shutil
 sys.path.insert(0,__file__.rsplit('/',1)[0])
 from seg import *
 H=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(H)+'/'
-BASE='https://filizops.github.io/%s/'%R.rstrip('/').rsplit('/',1)[1]   # change to https://www.laluna.com/ at launch
+BASE='https://filizops.github.io/%s/'%R.rstrip('/').rsplit('/',1)[1]   # change to https://laluna.com/ at launch
 LOC={'en':'en_GB','it':'it_IT','es':'es_ES','fr':'fr_FR'}
 T=json.load(open(H+'/texts.json'));NAMES={'en':'English','it':'Italiano','es':'Español','fr':'Français'}
 miss=set()

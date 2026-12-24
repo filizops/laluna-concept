@@ -1,7 +1,7 @@
 # Il giorno del lancio
 
 1. Scegliere quale versione va online e dove (hosting e dominio laluna.com).
-2. In `translations/build.py` cambiare `BASE` in `https://www.laluna.com/`, poi `python3 translations/build.py`.
+2. In `translations/build.py` cambiare `BASE` in `https://laluna.com/`, poi `python3 translations/build.py`.
 3. Togliere `noindex, nofollow` da tutte le pagine e la scritta "Design concept".
 4. In `404.html` cambiare i percorsi `/nome-repo/` in `/`.
 5. Mettere `sitemap.xml` nella cartella principale e inviarla a Google Search Console.
